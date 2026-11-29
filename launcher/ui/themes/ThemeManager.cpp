@@ -150,6 +150,13 @@ void ThemeManager::initializeWidgets()
         themeDebugLog() << "Loading System Theme:" << addTheme(std::make_unique<SystemTheme>(st, m_defaultPalette, false));
     }
 
+    // Built-in UwU Noche theme (resources embedded via qrc). A user copy in the themes folder with the same id is skipped.
+    {
+        QFileInfo builtinUwu(":/uwu-noche/theme.json");
+        auto uwuTheme = std::make_unique<CustomTheme>(getTheme(darkThemeId), builtinUwu, true);
+        themeDebugLog() << "Loading Built-in Theme:" << addTheme(std::move(uwuTheme));
+    }
+
     // TODO: need some way to differentiate same name themes in different subdirectories
     //  (maybe smaller grey text next to theme name in dropdown?)
 
@@ -309,7 +316,8 @@ void ThemeManager::initializeCatPacks()
     QList<std::pair<QString, QString>> defaultCats{ { "kitteh", QObject::tr("Background Cat (from MultiMC)") },
                                                     { "rory", QObject::tr("Rory ID 11 (drawn by Ashtaka)") },
                                                     { "rory-flat", QObject::tr("Rory ID 11 (flat edition, drawn by Ashtaka)") },
-                                                    { "teawie", QObject::tr("Teawie (drawn by SympathyTea)") } };
+                                                    { "teawie", QObject::tr("Teawie (drawn by SympathyTea)") },
+                                                    { "uwu", QObject::tr("UwUs (sleeping black cat)") } };
     for (auto [id, name] : defaultCats) {
         addCatPack(std::unique_ptr<CatPack>(new BasicCatPack(id, name)));
     }

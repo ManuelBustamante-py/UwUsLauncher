@@ -1,0 +1,29 @@
+{
+    "name": "UwU Noche",
+    "widgets": "Fusion",
+    "qssFilePath": "themeStyle.css",
+    "colors": {
+        "AlternateBase": "#1f2636",
+        "Base": "#161b26",
+        "BrightText": "#ffffff",
+        "Button": "#222b3b",
+        "ButtonText": "#e6eef5",
+        "Highlight": "#9fd3e6",
+        "HighlightedText": "#142030",
+        "Link": "#9fd3e6",
+        "Text": "#e6eef5",
+        "ToolTipBase": "#222b3b",
+        "ToolTipText": "#e6eef5",
+        "Window": "#1b2130",
+        "WindowText": "#e6eef5",
+        "fadeAmount": 0.5,
+        "fadeColor": "#161b26"
+    },
+    "logColors": {
+        "Launcher": "#9fd3e6",
+        "Error": "#ff8fa8",
+        "Warning": "#ffd38f",
+        "Debug": "#8a97ab",
+        "Info": "#e6eef5"
+    }
+}

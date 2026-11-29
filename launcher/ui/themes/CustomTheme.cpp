@@ -48,16 +48,20 @@ CustomTheme::CustomTheme(ITheme* baseTheme, QFileInfo& fileInfo, bool isManifest
     if (isManifest) {
         m_id = fileInfo.dir().dirName();
 
-        QString path = FS::PathCombine("themes", m_id);
+        // Built-in themes live in the Qt resource system (":/<id>/theme.json")
+        const bool isBuiltin = fileInfo.filePath().startsWith(":/");
+        QString path = isBuiltin ? fileInfo.path() : FS::PathCombine("themes", m_id);
         QString pathResources = FS::PathCombine("themes", m_id, "resources");
 
-        if (!FS::ensureFolderPathExists(path)) {
-            themeWarningLog() << "Theme directory for" << m_id << "could not be created. This theme might be invalid";
-            return;
-        }
+        if (!isBuiltin) {
+            if (!FS::ensureFolderPathExists(path)) {
+                themeWarningLog() << "Theme directory for" << m_id << "could not be created. This theme might be invalid";
+                return;
+            }
 
-        if (!FS::ensureFolderPathExists(pathResources)) {
-            themeWarningLog() << "Resources directory for" << m_id << "could not be created";
+            if (!FS::ensureFolderPathExists(pathResources)) {
+                themeWarningLog() << "Resources directory for" << m_id << "could not be created";
+            }
         }
 
         auto themeFilePath = FS::PathCombine(path, themeFile);

@@ -1,0 +1,142 @@
+/* UwU Noche - azul noche con acentos celeste pastel */
+
+QToolBar {
+    background: #1b2130;
+    border: none;
+    border-bottom: 1px solid #2c3850;
+    spacing: 6px;
+    padding: 4px;
+}
+
+/* Botones de la barra superior: tipo "pastilla" con borde */
+QToolBar QToolButton {
+    background: #1f2738;
+    border: 1px solid #3a4a63;
+    border-radius: 14px;
+    padding: 4px 10px;
+    margin: 2px;
+    color: #e6eef5;
+}
+QToolBar QToolButton:hover {
+    background: #26324a;
+    border-color: #9fd3e6;
+}
+QToolBar QToolButton:pressed,
+QToolBar QToolButton:checked {
+    background: #2d3d58;
+    border-color: #9fd3e6;
+}
+
+/* Barra lateral de la instancia */
+QToolBar#instanceToolBar {
+    spacing: 0px;
+    padding: 0px;
+}
+QToolBar#instanceToolBar QToolButton {
+    border-radius: 8px;
+    background: transparent;
+    border-color: transparent;
+    padding: 1px 6px;
+    margin: 0px 2px;
+    min-height: 0px;
+}
+QToolBar#instanceToolBar QToolButton:hover {
+    background: #26324a;
+    border-color: #3a4a63;
+}
+
+QPushButton {
+    background: #222b3b;
+    border: 1px solid #3a4a63;
+    border-radius: 10px;
+    padding: 5px 14px;
+    color: #e6eef5;
+}
+QPushButton:hover   { border-color: #9fd3e6; background: #26324a; }
+QPushButton:pressed { background: #2d3d58; }
+QPushButton:disabled { color: #6b778a; border-color: #2c3850; }
+
+QLineEdit, QSpinBox, QPlainTextEdit, QTextEdit {
+    background: #161b26;
+    border: 1px solid #3a4a63;
+    border-radius: 8px;
+    padding: 3px 6px;
+    selection-background-color: #9fd3e6;
+    selection-color: #142030;
+}
+QLineEdit:focus, QSpinBox:focus, QPlainTextEdit:focus, QTextEdit:focus {
+    border-color: #9fd3e6;
+}
+
+QToolTip {
+    background: #222b3b;
+    color: #e6eef5;
+    border: 1px solid #9fd3e6;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+QProgressBar {
+    background: #161b26;
+    border: 1px solid #3a4a63;
+    border-radius: 7px;
+    text-align: center;
+    color: #e6eef5;
+}
+QProgressBar::chunk {
+    background: #9fd3e6;
+    border-radius: 6px;
+}
+
+/* Barras de desplazamiento finas y redondeadas */
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: #3a4a63; border-radius: 4px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #9fd3e6; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #3a4a63; border-radius: 4px; min-width: 30px; }
+QScrollBar::handle:horizontal:hover { background: #9fd3e6; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+QStatusBar {
+    background: #161b26;
+    border-top: 1px solid #2c3850;
+}
+
+/* ---- Decoracion de gatitos (imagenes en img/) ---- */
+QToolBar#mainToolBar {
+    background-color: #1b2130;
+    background-image: url(:/uwu-noche/img/toolbar-cat.png);
+    background-repeat: no-repeat;
+    background-position: right bottom;
+}
+QToolBar#instanceToolBar {
+    background-color: #1b2130;
+    background-image: url(:/uwu-noche/img/panel-bottom.png);
+    background-repeat: no-repeat;
+    background-position: bottom center;
+}
+
+/* ---- Radios y checkboxes visibles ---- */
+QCheckBox, QRadioButton { spacing: 8px; }
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    background: #161b26;
+    border: 2px solid #8aa0bd;
+}
+QCheckBox::indicator { border-radius: 5px; }
+QRadioButton::indicator { border-radius: 9px; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: #9fd3e6; }
+QCheckBox::indicator:checked {
+    background: #9fd3e6;
+    border-color: #9fd3e6;
+    image: url(:/uwu-noche/img/check.png);
+}
+QCheckBox::indicator:indeterminate { background: #5f8da1; border-color: #9fd3e6; }
+QRadioButton::indicator:checked {
+    border-color: #9fd3e6;
+    background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #9fd3e6, stop:0.5 #9fd3e6, stop:0.6 #161b26, stop:1 #161b26);
+}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color: #3a4a63; background: #1b2130; }
+QCheckBox::indicator:checked:disabled { background: #3a4a63; }

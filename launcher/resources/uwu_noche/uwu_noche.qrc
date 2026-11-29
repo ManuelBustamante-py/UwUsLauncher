@@ -1,0 +1,13 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/uwu-noche">
+        <file>theme.json</file>
+        <file>themeStyle.css</file>
+        <file>img/toolbar-cat.png</file>
+        <file>img/toolbar-cat@2x.png</file>
+        <file>img/panel-bottom.png</file>
+        <file>img/panel-bottom@2x.png</file>
+        <file>img/check.png</file>
+        <file>img/check@2x.png</file>
+    </qresource>
+</RCC>
