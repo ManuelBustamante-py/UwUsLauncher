@@ -54,7 +54,7 @@ class ProxyPage : public QWidget, public BasePage {
     ~ProxyPage();
 
     QString displayName() const override { return tr("Red y proxy"); }
-    QString description() const override { return tr("Conexión a internet del launcher."); }
+    QString description() const override { return tr("ConexiÃ³n a internet del launcher."); }
     bool separatorBefore() const override { return true; }
     QIcon icon() const override { return QIcon::fromTheme("proxy"); }
     QString id() const override { return "proxy-settings"; }

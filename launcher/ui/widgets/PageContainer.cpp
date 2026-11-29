@@ -178,7 +178,7 @@ void PageContainer::createUI()
     auto* headerHLayout = new QHBoxLayout;
     const int leftMargin = APPLICATION->style()->pixelMetric(QStyle::PM_LayoutLeftMargin);
     headerHLayout->addSpacerItem(new QSpacerItem(leftMargin, 0, QSizePolicy::Fixed, QSizePolicy::Ignored));
-    // UwUs: título y, debajo, el subtítulo de la página (clase "hint" del tema)
+    // UwUs: tÃ­tulo y, debajo, el subtÃ­tulo de la pÃ¡gina (clase "hint" del tema)
     m_subtitle = new QLabel();
     m_subtitle->setProperty("hint", true);
     m_subtitle->setWordWrap(true);
