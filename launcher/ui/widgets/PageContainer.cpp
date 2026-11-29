@@ -178,8 +178,17 @@ void PageContainer::createUI()
     auto* headerHLayout = new QHBoxLayout;
     const int leftMargin = APPLICATION->style()->pixelMetric(QStyle::PM_LayoutLeftMargin);
     headerHLayout->addSpacerItem(new QSpacerItem(leftMargin, 0, QSizePolicy::Fixed, QSizePolicy::Ignored));
-    headerHLayout->addWidget(m_header);
-    headerHLayout->setContentsMargins(0, 6, 0, 0);
+    // UwUs: título y, debajo, el subtítulo de la página (clase "hint" del tema)
+    m_subtitle = new QLabel();
+    m_subtitle->setProperty("hint", true);
+    m_subtitle->setWordWrap(true);
+    m_subtitle->hide();
+    auto* headerVLayout = new QVBoxLayout;
+    headerVLayout->setSpacing(2);
+    headerVLayout->addWidget(m_header);
+    headerVLayout->addWidget(m_subtitle);
+    headerHLayout->addLayout(headerVLayout);
+    headerHLayout->setContentsMargins(0, 6, 0, 4);
 
     m_pageStack->setContentsMargins(0, 0, 0, 0);
     m_pageStack->addWidget(new QWidget(this));
@@ -197,6 +206,7 @@ void PageContainer::retranslate()
 {
     if (m_currentPage) {
         m_header->setText(m_currentPage->displayName());
+        updateSubtitle();
     }
 
     for (auto* page : m_model->pages()) {
@@ -232,11 +242,20 @@ void PageContainer::showPage(int row)
     if (m_currentPage) {
         m_pageStack->setCurrentIndex(m_currentPage->stackIndex);
         m_header->setText(m_currentPage->displayName());
+        updateSubtitle();
         m_currentPage->opened();
     } else {
         m_pageStack->setCurrentIndex(0);
         m_header->setText(QString());
+        updateSubtitle();
     }
+}
+
+void PageContainer::updateSubtitle()
+{
+    const QString text = m_currentPage ? m_currentPage->description() : QString();
+    m_subtitle->setText(text);
+    m_subtitle->setVisible(!text.isEmpty());
 }
 
 void PageContainer::help()

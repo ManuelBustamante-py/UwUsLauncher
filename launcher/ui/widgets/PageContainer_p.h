@@ -20,8 +20,14 @@
 #include <QScrollBar>
 #include <QStyledItemDelegate>
 
-class BasePage;
-const int pageIconSize = 24;
+#include <QPainter>
+
+#include "ui/pages/BasePage.h"
+
+const int pageIconSize = 20;
+// UwUs: rol del modelo que indica si la página lleva un separador encima
+const int PageSeparatorRole = Qt::UserRole + 1;
+const int pageSeparatorHeight = 13;
 
 class PageViewDelegate : public QStyledItemDelegate {
    public:
@@ -30,7 +36,28 @@ class PageViewDelegate : public QStyledItemDelegate {
     {
         QSize size = QStyledItemDelegate::sizeHint(option, index);
         size.setHeight(qMax(size.height(), 32));
+        if (index.data(PageSeparatorRole).toBool())
+            size.setHeight(size.height() + pageSeparatorHeight);
         return size;
+    }
+    void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const
+    {
+        if (!index.data(PageSeparatorRole).toBool()) {
+            QStyledItemDelegate::paint(painter, option, index);
+            return;
+        }
+        const QRect full = option.rect;
+        const int lineY = full.top() + pageSeparatorHeight / 2;
+        painter->save();
+        QColor lineColor = option.palette.color(QPalette::Text);
+        lineColor.setAlpha(50);
+        painter->setPen(QPen(lineColor, 1));
+        painter->drawLine(full.left() + 8, lineY, full.right() - 8, lineY);
+        painter->restore();
+
+        QStyleOptionViewItem opt(option);
+        opt.rect = full.adjusted(0, pageSeparatorHeight, 0, 0);
+        QStyledItemDelegate::paint(painter, opt, index);
     }
 };
 
@@ -57,6 +84,8 @@ class PageModel : public QAbstractListModel {
                 // HACK: fixes icon stretching on windows. TODO: report Qt bug for this
                 return QIcon(icon.pixmap(QSize(48, 48)));
             }
+            case PageSeparatorRole:
+                return m_pages.at(index.row())->separatorBefore();
         }
         return QVariant();
     }

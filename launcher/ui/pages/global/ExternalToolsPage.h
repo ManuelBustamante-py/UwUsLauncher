@@ -51,6 +51,7 @@ class ExternalToolsPage : public QWidget, public BasePage {
     ~ExternalToolsPage();
 
     QString displayName() const override { return tr("Herramientas externas"); }
+    QString description() const override { return tr("Programas externos que el launcher puede abrir: editor de texto, perfiladores y MCEdit."); }
     QIcon icon() const override
     {
         auto icon = QIcon::fromTheme("externaltools");

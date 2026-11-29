@@ -97,6 +97,7 @@ class PageContainer : public QWidget, public BasePageContainer {
    private:
     void createUI();
     void retranslate();
+    void updateSubtitle();
 
    public slots:
     void help();
@@ -117,5 +118,6 @@ class PageContainer : public QWidget, public BasePageContainer {
     QStackedLayout* m_pageStack;
     QListView* m_pageList;
     QLabel* m_header;
+    QLabel* m_subtitle;
     QGridLayout* m_layout;
 };

@@ -56,6 +56,7 @@ class AccountListPage : public QMainWindow, public BasePage {
     ~AccountListPage();
 
     QString displayName() const override { return tr("Cuentas"); }
+    QString description() const override { return tr("Las cuentas con las que juegas. La cuenta por defecto se usa al iniciar cualquier instancia."); }
     QIcon icon() const override
     {
         auto icon = QIcon::fromTheme("accounts");

@@ -52,6 +52,10 @@ class BasePage {
     virtual bool apply() { return true; }
     virtual bool shouldDisplay() const { return true; }
     virtual QString helpPage() const { return QString(); }
+    // UwUs: subtítulo bajo el título de la página (vacío = sin subtítulo)
+    virtual QString description() const { return QString(); }
+    // UwUs: dibuja un separador encima de esta página en la lista lateral
+    virtual bool separatorBefore() const { return false; }
     void opened()
     {
         isOpened = true;

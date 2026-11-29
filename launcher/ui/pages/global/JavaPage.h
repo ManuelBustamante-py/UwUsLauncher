@@ -56,6 +56,7 @@ class JavaPage : public QWidget, public BasePage {
     ~JavaPage();
 
     QString displayName() const override { return tr("Java y memoria"); }
+    QString description() const override { return tr("Cuánta memoria usa Minecraft y qué Java lo ejecuta."); }
     QIcon icon() const override { return QIcon::fromTheme("java"); }
     QString id() const override { return "java-settings"; }
     QString helpPage() const override { return "Java-settings"; }

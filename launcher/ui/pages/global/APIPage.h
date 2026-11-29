@@ -53,6 +53,7 @@ class APIPage : public QWidget, public BasePage {
     ~APIPage();
 
     QString displayName() const override { return tr("Servicios y APIs"); }
+    QString description() const override { return tr("Servidores de metadatos, pastebin y claves de API. Normalmente no hace falta tocarlos."); }
     QIcon icon() const override { return QIcon::fromTheme("server"); }
     QString id() const override { return "apis"; }
     QString helpPage() const override { return "APIs"; }
