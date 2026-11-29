@@ -66,6 +66,7 @@
 #include "ui/pages/modplatform/modrinth/ModrinthPage.h"
 #include "ui/pages/modplatform/technic/TechnicPage.h"
 #include "ui/widgets/PageContainer.h"
+#include "BuildConfig.h"
 
 NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
                                      const QString& url,
@@ -124,6 +125,7 @@ NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
     HelpButton->setDefault(false);
     HelpButton->setAutoDefault(false);
     HelpButton->setText(tr("Help"));
+    HelpButton->setVisible(!BuildConfig.HELP_URL.isEmpty());
     connect(HelpButton, &QPushButton::clicked, m_container, &PageContainer::help);
 
     if (!url.isEmpty()) {

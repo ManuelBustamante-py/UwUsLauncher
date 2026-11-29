@@ -48,6 +48,7 @@
 #include "InstancePageProvider.h"
 
 #include "icons/IconList.h"
+#include "BuildConfig.h"
 
 InstanceWindow::InstanceWindow(BaseInstance* instance, QWidget* parent) : QMainWindow(parent), m_instance(instance)
 {
@@ -81,6 +82,7 @@ InstanceWindow::InstanceWindow(BaseInstance* instance, QWidget* parent) : QMainW
         btnHelp->setText(tr("Help"));
         horizontalLayout->addWidget(btnHelp);
         connect(btnHelp, &QPushButton::clicked, m_container, &PageContainer::help);
+        btnHelp->setVisible(!BuildConfig.HELP_URL.isEmpty());
 
         auto spacer = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
         horizontalLayout->addSpacerItem(spacer);

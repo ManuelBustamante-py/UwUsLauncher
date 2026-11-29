@@ -24,6 +24,7 @@
 #include "settings/SettingsObject.h"
 
 #include "ui/widgets/PageContainer.h"
+#include "BuildConfig.h"
 
 PageDialog::PageDialog(BasePageProvider* pageProvider, QString defaultId, QWidget* parent) : QDialog(parent)
 {
@@ -47,6 +48,7 @@ PageDialog::PageDialog(BasePageProvider* pageProvider, QString defaultId, QWidge
     buttons->button(QDialogButtonBox::Ok)->setText(tr("&OK"));
     buttons->button(QDialogButtonBox::Cancel)->setText(tr("&Cancel"));
     buttons->button(QDialogButtonBox::Help)->setText(tr("Help"));
+    buttons->button(QDialogButtonBox::Help)->setVisible(!BuildConfig.HELP_URL.isEmpty());
     buttons->setContentsMargins(0, 0, 6, 6);
     m_container->addButtons(buttons);
 

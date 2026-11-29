@@ -219,6 +219,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         ui->actionMATRIX->setVisible(!BuildConfig.MATRIX_URL.isEmpty());
         ui->actionDISCORD->setVisible(!BuildConfig.DISCORD_URL.isEmpty());
         ui->actionREDDIT->setVisible(!BuildConfig.SUBREDDIT_URL.isEmpty());
+        ui->actionOpenWiki->setVisible(!BuildConfig.WIKI_URL.isEmpty());
 
         ui->actionCheckUpdate->setVisible(APPLICATION->updaterEnabled());
 
@@ -287,6 +288,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         connect(newsLabel, &QAbstractButton::clicked, this, &MainWindow::newsButtonClicked);
         connect(m_newsChecker.get(), &NewsChecker::newsLoaded, this, &MainWindow::updateNewsLabel);
         updateNewsLabel();
+
+        hideNewsIfDisabled();
     }
 
     // Create the instance list widget
@@ -796,6 +799,16 @@ bool MainWindow::eventFilter(QObject* obj, QEvent* ev)
         }
     }
     return QMainWindow::eventFilter(obj, ev);
+}
+
+// No news feed configured: hide the news bar and its toggles entirely.
+// Called again after restoreState(), which would otherwise show it back.
+void MainWindow::hideNewsIfDisabled()
+{
+    if (BuildConfig.NEWS_RSS_URL.isEmpty()) {
+        ui->newsToolBar->hide();
+        ui->newsToolBar->toggleViewAction()->setVisible(false);
+    }
 }
 
 void MainWindow::updateNewsLabel()

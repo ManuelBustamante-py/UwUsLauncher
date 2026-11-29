@@ -91,6 +91,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent), ui(new Ui::AboutDia
 
     ui->icon->setPixmap(APPLICATION->logo().pixmap(64));
     ui->title->setText(launcherName);
+    ui->aboutLabel->setText(ui->aboutLabel->text().replace("</body>", "<p>Fork personal de Prism Launcher.</p></body>"));
 
     ui->versionLabel->setText(BuildConfig.printableVersionString());
 

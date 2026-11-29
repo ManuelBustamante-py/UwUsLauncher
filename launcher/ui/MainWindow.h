@@ -77,6 +77,7 @@ class MainWindow : public QMainWindow {
     void changeEvent(QEvent* event) override;
 
     void checkInstancePathForProblems();
+    void hideNewsIfDisabled();
 
     void updatesAllowedChanged(bool allowed);
 

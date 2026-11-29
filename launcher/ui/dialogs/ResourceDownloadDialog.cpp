@@ -47,6 +47,7 @@
 #include "modplatform/flame/FlameAPI.h"
 #include "modplatform/modrinth/ModrinthAPI.h"
 #include "ui/widgets/PageContainer.h"
+#include "BuildConfig.h"
 
 namespace ResourceDownload {
 
@@ -149,6 +150,7 @@ void ResourceDownloadDialog::connectButtons()
 
     auto* helpButton = m_buttons.button(QDialogButtonBox::Help);
     connect(helpButton, &QPushButton::clicked, m_container, &PageContainer::help);
+    helpButton->setVisible(!BuildConfig.HELP_URL.isEmpty());
 }
 
 void ResourceDownloadDialog::confirm()

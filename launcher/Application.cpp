@@ -1642,6 +1642,8 @@ void Application::ShowGlobalSettings(class QWidget* parent, QString open_page)
         return;
     }
     emit globalSettingsAboutToOpen();
+    // The provider is created before translations are loaded, so its title must be translated here.
+    m_globalSettingsProvider->setDialogTitle(tr("Settings"));
     {
         SettingsObject::Lock lock(APPLICATION->settings());
         PageDialog dlg(m_globalSettingsProvider.get(), open_page, parent);
@@ -1660,6 +1662,7 @@ MainWindow* Application::showMainWindow(bool minimized)
         m_mainWindow = new MainWindow();
         m_mainWindow->restoreState(QByteArray::fromBase64(APPLICATION->settings()->get("MainWindowState").toString().toUtf8()));
         m_mainWindow->restoreGeometry(QByteArray::fromBase64(APPLICATION->settings()->get("MainWindowGeometry").toString().toUtf8()));
+        m_mainWindow->hideNewsIfDisabled();
 
         if (minimized) {
             m_mainWindow->showMinimized();

@@ -236,7 +236,7 @@ JavaWizardWidget::ValidationStatus JavaWizardWidget::validate()
                                     "\n\n"
                                     "You can change the Java version in the settings later.\n")
                                      .arg(BuildConfig.LAUNCHER_DISPLAYNAME),
-                                 QMessageBox::Warning, QMessageBox::Yes | QMessageBox::No | QMessageBox::Help, QMessageBox::NoButton)
+                                 QMessageBox::Warning, QMessageBox::Yes | QMessageBox::No | (BuildConfig.HELP_URL.isEmpty() ? QMessageBox::NoButton : QMessageBox::Help), QMessageBox::NoButton)
                                  ->exec();
 
                 } else {
@@ -247,7 +247,7 @@ JavaWizardWidget::ValidationStatus JavaWizardWidget::validate()
                                                              "\n\n"
                                                              "You can change the Java version in the settings later.\n")
                                                               .arg(BuildConfig.LAUNCHER_DISPLAYNAME),
-                                                          QMessageBox::Warning, QMessageBox::Yes | QMessageBox::No | QMessageBox::Help,
+                                                          QMessageBox::Warning, QMessageBox::Yes | QMessageBox::No | (BuildConfig.HELP_URL.isEmpty() ? QMessageBox::NoButton : QMessageBox::Help),
                                                           QMessageBox::NoButton)
                                  ->exec();
                 }

@@ -36,6 +36,7 @@
  */
 
 #include "WorldListPage.h"
+#include "BuildConfig.h"
 #include "minecraft/WorldList.h"
 #include "ui/dialogs/CustomMessageBox.h"
 #include "ui_WorldListPage.h"
@@ -255,6 +256,7 @@ void WorldListPage::on_actionData_Packs_triggered()
     auto buttonBox = new QDialogButtonBox(QDialogButtonBox::Close | QDialogButtonBox::Help);
     connect(buttonBox, &QDialogButtonBox::rejected, dialog, &QDialog::reject);
     connect(buttonBox, &QDialogButtonBox::helpRequested, pageContainer, &PageContainer::help);
+    buttonBox->button(QDialogButtonBox::Help)->setVisible(!BuildConfig.HELP_URL.isEmpty());
     layout->addWidget(buttonBox);
 
     dialog->setLayout(layout);
