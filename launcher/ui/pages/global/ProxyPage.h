@@ -42,6 +42,8 @@
 
 #include "ui/pages/BasePage.h"
 
+class QSpinBox;
+
 namespace Ui {
 class ProxyPage;
 }
@@ -54,8 +56,7 @@ class ProxyPage : public QWidget, public BasePage {
     ~ProxyPage();
 
     QString displayName() const override { return tr("Red y proxy"); }
-    QString description() const override { return tr("Conexión a internet del launcher."); }
-    bool separatorBefore() const override { return true; }
+    QString description() const override { return tr("Proxy y límites de las descargas del launcher."); }
     QIcon icon() const override { return QIcon::fromTheme("proxy"); }
     QString id() const override { return "proxy-settings"; }
     QString helpPage() const override { return "Proxy-settings"; }
@@ -72,4 +73,9 @@ class ProxyPage : public QWidget, public BasePage {
 
    private:
     Ui::ProxyPage* ui;
+    // UwUs: opciones de descarga que estaban en LauncherPage
+    QSpinBox* m_concurrentDownloadsSpin = nullptr;
+    QSpinBox* m_concurrentTasksSpin = nullptr;
+    QSpinBox* m_retriesSpin = nullptr;
+    QSpinBox* m_timeoutSpin = nullptr;
 };

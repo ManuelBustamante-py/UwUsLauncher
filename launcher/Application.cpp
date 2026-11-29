@@ -66,6 +66,10 @@
 #include "ui/pages/global/LauncherPage.h"
 #include "ui/pages/global/MinecraftPage.h"
 #include "ui/pages/global/ProxyPage.h"
+#include "ui/pages/global/AdvancedPage.h"
+#include "ui/pages/global/FoldersPage.h"
+#include "ui/pages/global/GeneralPage.h"
+#include "ui/pages/global/ModsSettingsPage.h"
 
 #include "ui/setupwizard/AutoJavaWizardPage.h"
 #include "ui/setupwizard/JavaWizardPage.h"
@@ -901,15 +905,15 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         {
             // UwUs: orden "lo común primero"; las páginas técnicas van al final
             m_globalSettingsProvider = std::make_unique<GenericPageProvider>(tr("Ajustes"));
-            m_globalSettingsProvider->addPage<LauncherPage>();
-            m_globalSettingsProvider->addPage<LanguagePage>();
+            m_globalSettingsProvider->addPage<GeneralPage>();
             m_globalSettingsProvider->addPage<AppearancePage>();
             m_globalSettingsProvider->addPage<AccountListPage>();
             m_globalSettingsProvider->addPage<MinecraftPage>();
             m_globalSettingsProvider->addPage<JavaPage>();
+            m_globalSettingsProvider->addPage<ModsSettingsPage>();
+            m_globalSettingsProvider->addPage<FoldersPage>();
             m_globalSettingsProvider->addPage<ProxyPage>();
-            m_globalSettingsProvider->addPage<APIPage>();
-            m_globalSettingsProvider->addPage<ExternalToolsPage>();
+            m_globalSettingsProvider->addPage<AdvancedPage>();
         }
 
         PixmapCache::setInstance(new PixmapCache(this));

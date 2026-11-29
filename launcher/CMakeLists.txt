@@ -956,6 +956,14 @@ SET(LAUNCHER_SOURCES
     ui/pages/global/ProxyPage.h
     ui/pages/global/APIPage.cpp
     ui/pages/global/APIPage.h
+    ui/pages/global/GeneralPage.cpp
+    ui/pages/global/GeneralPage.h
+    ui/pages/global/ModsSettingsPage.cpp
+    ui/pages/global/ModsSettingsPage.h
+    ui/pages/global/FoldersPage.cpp
+    ui/pages/global/FoldersPage.h
+    ui/pages/global/AdvancedPage.cpp
+    ui/pages/global/AdvancedPage.h
 
     # GUI - platform pages
     ui/pages/modplatform/CustomPage.cpp
@@ -1136,6 +1144,7 @@ SET(LAUNCHER_SOURCES
     ui/widgets/ModListView.cpp
     ui/widgets/ModListView.h
     ui/widgets/PageContainer.cpp
+    ui/widgets/SettingsUi.h
     ui/widgets/PageContainer.h
     ui/widgets/PageContainer_p.h
     ui/widgets/ProjectDescriptionPage.h

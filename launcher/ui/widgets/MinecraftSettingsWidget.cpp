@@ -57,6 +57,9 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
         m_ui->settingsTabs->removeTab(1);
 
         m_ui->openGlobalSettingsButton->setVisible(false);
+        // UwUs: en los ajustes globales estas dos opciones están en la página General
+        m_ui->closeAfterLaunchCheck->hide();
+        m_ui->quitAfterGameStopCheck->hide();
         m_ui->instanceAccountGroupBox->hide();
         m_ui->serverJoinGroupBox->hide();
         m_ui->globalDataPacksGroupBox->hide();
@@ -351,8 +354,10 @@ void MinecraftSettingsWidget::saveSettings()
         settings->set("LaunchMaximized", m_ui->maximizedCheckBox->isChecked());
         settings->set("MinecraftWinWidth", m_ui->windowWidthSpinBox->value());
         settings->set("MinecraftWinHeight", m_ui->windowHeightSpinBox->value());
-        settings->set("CloseAfterLaunch", m_ui->closeAfterLaunchCheck->isChecked());
-        settings->set("QuitAfterGameStop", m_ui->quitAfterGameStopCheck->isChecked());
+        if (m_instance != nullptr) {
+            settings->set("CloseAfterLaunch", m_ui->closeAfterLaunchCheck->isChecked());
+            settings->set("QuitAfterGameStop", m_ui->quitAfterGameStopCheck->isChecked());
+        }
     } else {
         settings->reset("LaunchMaximized");
         settings->reset("MinecraftWinWidth");

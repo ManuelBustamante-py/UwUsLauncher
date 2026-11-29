@@ -135,6 +135,8 @@ void APIPage::loadSettings()
 
     ui->pasteTypeComboBox->setCurrentIndex(pasteTypeIndex);
 
+    // UwUs: la opción se movió a Mods y descargas
+    ui->FallbackMRBlockedMods->hide();
     if (bool fallbackMRBlockedMods = s->get("FallbackMRBlockedMods").toBool()) {
         ui->FallbackMRBlockedMods->setChecked(fallbackMRBlockedMods);
     }
@@ -192,7 +194,7 @@ void APIPage::applySettings()
     upgradeToHTTPS(resourceURL);
     upgradeToHTTPS(fmlLibsURL);
 
-    s->set("FallbackMRBlockedMods", ui->FallbackMRBlockedMods->checkState());
+    // UwUs: "FallbackMRBlockedMods" se edita ahora en Mods y descargas
     s->set("MetaURLOverride", metaURL.toString());
     s->set("ResourceURLOverride", resourceURL.toString());
     s->set("LegacyFMLLibsURLOverride", fmlLibsURL.toString());

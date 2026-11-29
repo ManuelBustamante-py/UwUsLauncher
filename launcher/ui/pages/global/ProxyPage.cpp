@@ -38,6 +38,10 @@
 #include "ui_ProxyPage.h"
 
 #include <QComboBox>
+#include <QFormLayout>
+#include <QGroupBox>
+#include <QLabel>
+#include <QSpinBox>
 
 #include "Application.h"
 #include "settings/SettingsObject.h"
@@ -45,6 +49,30 @@
 ProxyPage::ProxyPage(QWidget* parent) : QWidget(parent), ui(new Ui::ProxyPage)
 {
     ui->setupUi(this);
+
+    // UwUs: grupo "Descargas" (antes en LauncherPage), antes del espaciador final
+    auto* downloadsBox = new QGroupBox(tr("Descargas"), this);
+    auto* downloadsLayout = new QFormLayout(downloadsBox);
+    auto makeSpin = [downloadsBox](int min, int max, const QString& suffix) {
+        auto* spin = new QSpinBox(downloadsBox);
+        spin->setRange(min, max);
+        spin->setSuffix(suffix);
+        return spin;
+    };
+    m_concurrentDownloadsSpin = makeSpin(1, 99, QString());
+    m_concurrentTasksSpin = makeSpin(1, 99, QString());
+    m_retriesSpin = makeSpin(0, 99, QString());
+    m_timeoutSpin = makeSpin(0, 9999, tr(" s"));
+    downloadsLayout->addRow(tr("Descargas simultáneas:"), m_concurrentDownloadsSpin);
+    downloadsLayout->addRow(tr("Tareas simultáneas:"), m_concurrentTasksSpin);
+    downloadsLayout->addRow(tr("Reintentos:"), m_retriesSpin);
+    downloadsLayout->addRow(tr("Tiempo de espera:"), m_timeoutSpin);
+    auto* downloadsHint = new QLabel(tr("Bájalos si tu conexión es lenta o inestable."), downloadsBox);
+    downloadsHint->setProperty("hint", true);
+    downloadsHint->setWordWrap(true);
+    downloadsLayout->addRow(downloadsHint);
+    ui->verticalLayout_2->insertWidget(ui->verticalLayout_2->count() - 1, downloadsBox);
+
     loadSettings();
     updateCheckboxStuff();
 
@@ -103,6 +131,11 @@ void ProxyPage::applySettings()
     s->set("ProxyUser", ui->proxyUserEdit->text());
     s->set("ProxyPass", ui->proxyPassEdit->text());
 
+    s->set("NumberOfConcurrentDownloads", m_concurrentDownloadsSpin->value());
+    s->set("NumberOfConcurrentTasks", m_concurrentTasksSpin->value());
+    s->set("NumberOfManualRetries", m_retriesSpin->value());
+    s->set("RequestTimeout", m_timeoutSpin->value());
+
     APPLICATION->updateProxySettings(proxyType, ui->proxyAddrEdit->text(), ui->proxyPortEdit->value(), ui->proxyUserEdit->text(),
                                      ui->proxyPassEdit->text());
 }
@@ -124,6 +157,11 @@ void ProxyPage::loadSettings()
     ui->proxyPortEdit->setValue(s->get("ProxyPort").value<uint16_t>());
     ui->proxyUserEdit->setText(s->get("ProxyUser").toString());
     ui->proxyPassEdit->setText(s->get("ProxyPass").toString());
+
+    m_concurrentDownloadsSpin->setValue(s->get("NumberOfConcurrentDownloads").toInt());
+    m_concurrentTasksSpin->setValue(s->get("NumberOfConcurrentTasks").toInt());
+    m_retriesSpin->setValue(s->get("NumberOfManualRetries").toInt());
+    m_timeoutSpin->setValue(s->get("RequestTimeout").toInt());
 }
 
 void ProxyPage::retranslate()
