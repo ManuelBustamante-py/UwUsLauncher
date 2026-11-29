@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Bloque de pasto con gatito gris durmiendo encima -->
+  <rect x="3" y="17" width="26" height="11" rx="1.5" fill="#8b5a3c"/>
+  <rect x="3" y="12" width="26" height="5" rx="1.5" fill="#6fbf5a"/>
+  <!-- cola -->
+  <path d="M9 10 Q4 9 5 5" fill="none" stroke="#8a97ab" stroke-width="2" stroke-linecap="round"/>
+  <!-- cuerpo -->
+  <ellipse cx="15" cy="9" rx="8" ry="3.5" fill="#8a97ab"/>
+  <!-- orejas -->
+  <polygon points="20,6 20.5,2.5 22.5,4.5" fill="#8a97ab"/>
+  <polygon points="24.5,4.5 26.5,2.5 27,6" fill="#8a97ab"/>
+  <!-- cabeza -->
+  <circle cx="23" cy="7.5" r="3.5" fill="#8a97ab"/>
+  <!-- ojos cerrados -->
+  <path d="M21 7.5 Q22 8.5 23 7.5 M24.5 7.5 Q25.5 8.5 26.5 7.5" fill="none" stroke="#3a4a63" stroke-width="0.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Gatito gris durmiendo sobre una luna creciente celeste -->
+  <!-- luna creciente -->
+  <path d="M22 3 C10 4 4 12 4 18 C4 25 11 30 19 29 C12 26 9 21 10 16 C11 10 15 6 22 3 Z" fill="#9fd3e6"/>
+  <!-- cola -->
+  <path d="M22 16 Q27 16 26 11" fill="none" stroke="#8a97ab" stroke-width="2" stroke-linecap="round"/>
+  <!-- cuerpo tumbado -->
+  <ellipse cx="16" cy="16" rx="7" ry="3.5" fill="#8a97ab"/>
+  <!-- orejas -->
+  <polygon points="22,13.5 22.5,10.5 24.5,12.5" fill="#8a97ab"/>
+  <polygon points="25.5,12.5 27.5,10.5 27.8,13.8" fill="#8a97ab"/>
+  <!-- cabeza -->
+  <circle cx="24" cy="14" r="3.2" fill="#8a97ab"/>
+  <!-- ojos cerrados -->
+  <path d="M22.5 14 Q23.3 14.8 24.1 14 M24.8 14 Q25.6 14.8 26.4 14" fill="none" stroke="#3a4a63" stroke-width="0.7" stroke-linecap="round"/>
+</svg>
