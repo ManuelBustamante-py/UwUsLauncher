@@ -962,6 +962,8 @@ SET(LAUNCHER_SOURCES
     ui/pages/global/ModsSettingsPage.h
     ui/pages/global/FoldersPage.cpp
     ui/pages/global/FoldersPage.h
+    ui/pages/global/GamePage.cpp
+    ui/pages/global/GamePage.h
     ui/pages/global/AdvancedPage.cpp
     ui/pages/global/AdvancedPage.h
 

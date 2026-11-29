@@ -14,7 +14,11 @@
 
 #include "ui/pages/BasePage.h"
 
+class CustomCommands;
+class EnvironmentVariables;
 class QCheckBox;
+class QLineEdit;
+class QPlainTextEdit;
 class QSpinBox;
 class QVBoxLayout;
 
@@ -37,6 +41,25 @@ class AdvancedPage : public QWidget, public BasePage {
     // Mete una página existente (con su propio QScrollArea) dentro de una sección plegable.
     void embedPage(QVBoxLayout* target, QWidget* page);
 
+    // Java avanzado
+    QPlainTextEdit* m_jvmArgsEdit = nullptr;
+    QSpinBox* m_permGenSpin = nullptr;
+    QCheckBox* m_skipCompatibilityCheck = nullptr;
+    QCheckBox* m_skipWizardCheck = nullptr;
+    // Comandos y variables
+    CustomCommands* m_customCommands = nullptr;
+    EnvironmentVariables* m_environmentVariables = nullptr;
+    // Compatibilidad
+    QCheckBox* m_onlineFixesCheck = nullptr;
+    QCheckBox* m_nativeGLFWCheck = nullptr;
+    QLineEdit* m_glfwPathEdit = nullptr;
+    QCheckBox* m_nativeOpenALCheck = nullptr;
+    QLineEdit* m_openALPathEdit = nullptr;
+    QCheckBox* m_gamemodeCheck = nullptr;
+    QCheckBox* m_mangoHudCheck = nullptr;
+    QCheckBox* m_discreteGpuCheck = nullptr;
+    QCheckBox* m_zinkCheck = nullptr;
+    // Consola del launcher
     QSpinBox* m_consoleMaxLinesSpin = nullptr;
     QCheckBox* m_consoleOverflowStopCheck = nullptr;
     // Páginas antiguas que ahora viven dentro de esta (APIs, herramientas externas)

@@ -54,6 +54,9 @@ class JavaSettingsWidget : public QWidget {
 
     void loadSettings();
     void saveSettings();
+    // UwUs: oculta PermGen, argumentos de JVM y las casillas de compatibilidad y asistente
+    // (en los ajustes globales se editan en Avanzado) y deja de guardarlos.
+    void hideAdvancedOptions();
 
    private slots:
     void onJavaBrowse();
@@ -63,6 +66,7 @@ class JavaSettingsWidget : public QWidget {
 
    private:
     BaseInstance* m_instance;
+    bool m_hideAdvanced = false;
     Ui::JavaSettingsWidget* m_ui;
     unique_qobject_ptr<JavaCommon::TestCheck> m_checker;
 };

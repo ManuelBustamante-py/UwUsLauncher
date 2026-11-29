@@ -68,6 +68,7 @@
 #include "ui/pages/global/ProxyPage.h"
 #include "ui/pages/global/AdvancedPage.h"
 #include "ui/pages/global/FoldersPage.h"
+#include "ui/pages/global/GamePage.h"
 #include "ui/pages/global/GeneralPage.h"
 #include "ui/pages/global/ModsSettingsPage.h"
 
@@ -908,7 +909,7 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
             m_globalSettingsProvider->addPage<GeneralPage>();
             m_globalSettingsProvider->addPage<AppearancePage>();
             m_globalSettingsProvider->addPage<AccountListPage>();
-            m_globalSettingsProvider->addPage<MinecraftPage>();
+            m_globalSettingsProvider->addPage<GamePage>();
             m_globalSettingsProvider->addPage<JavaPage>();
             m_globalSettingsProvider->addPage<ModsSettingsPage>();
             m_globalSettingsProvider->addPage<FoldersPage>();

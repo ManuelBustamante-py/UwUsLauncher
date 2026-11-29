@@ -48,6 +48,9 @@
 #include <QMessageBox>
 #include <QStringListModel>
 #include <QTabBar>
+#include <QVBoxLayout>
+
+#include "ui/widgets/SettingsUi.h"
 
 #include "ui/dialogs/VersionSelectDialog.h"
 
@@ -61,6 +64,24 @@
 JavaPage::JavaPage(QWidget* parent) : QWidget(parent), ui(new Ui::JavaPage)
 {
     ui->setupUi(this);
+
+    // UwUs: sin pestañas. Las opciones avanzadas van en Avanzado y las instalaciones gestionadas
+    // pasan a una sección plegable al final de la página.
+    ui->javaSettings->hideAdvancedOptions();
+    ui->tabWidget->tabBar()->hide();
+    ui->tabWidget->setDocumentMode(true);
+    if (BuildConfig.JAVA_DOWNLOADER_ENABLED) {
+        ui->tabWidget->removeTab(ui->tabWidget->indexOf(ui->management));
+        auto* section = new SettingsUi::CollapsibleSection(tr("Instalaciones de Java gestionadas"), ui->scrollAreaWidgetContents);
+        section->contentLayout()->addWidget(
+            SettingsUi::hint(tr("Versiones de Java descargadas por el launcher. Se usan automáticamente cuando hacen falta.")));
+        ui->management->setParent(section);
+        ui->management->setMinimumHeight(260);
+        section->contentLayout()->addWidget(ui->management);
+        ui->management->show();
+        ui->verticalLayout_4->addWidget(section);
+        ui->verticalLayout_4->addStretch();
+    }
 
     if (BuildConfig.JAVA_DOWNLOADER_ENABLED) {
         ui->managedJavaList->initialize(new JavaInstallList(this, true));
@@ -85,7 +106,7 @@ void JavaPage::retranslate()
 bool JavaPage::apply()
 {
     ui->javaSettings->saveSettings();
-    JavaCommon::checkJVMArgs(APPLICATION->settings()->get("JvmArgs").toString(), this);
+    // UwUs: los argumentos de JVM se comprueban en Avanzado, que es donde se editan
     return true;
 }
 

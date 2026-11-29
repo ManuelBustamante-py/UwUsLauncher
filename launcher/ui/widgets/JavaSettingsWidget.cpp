@@ -136,6 +136,15 @@ JavaSettingsWidget::~JavaSettingsWidget()
     delete m_ui;
 }
 
+void JavaSettingsWidget::hideAdvancedOptions()
+{
+    m_hideAdvanced = true;
+    m_ui->formLayout->setRowVisible(m_ui->horizontalLayout_6, false);
+    m_ui->skipCompatibilityCheckBox->hide();
+    m_ui->skipWizardCheckBox->hide();
+    m_ui->javaArgumentsGroupBox->hide();
+}
+
 void JavaSettingsWidget::loadSettings()
 {
     SettingsObject* settings;
@@ -197,14 +206,16 @@ void JavaSettingsWidget::saveSettings()
 
     if (javaInstall) {
         settings->set("JavaPath", m_ui->javaPathTextBox->text());
-        settings->set("IgnoreJavaCompatibility", m_ui->skipCompatibilityCheckBox->isChecked());
+        if (!m_hideAdvanced)
+            settings->set("IgnoreJavaCompatibility", m_ui->skipCompatibilityCheckBox->isChecked());
     } else {
         settings->reset("JavaPath");
         settings->reset("IgnoreJavaCompatibility");
     }
 
     if (m_instance == nullptr) {
-        settings->set("IgnoreJavaWizard", m_ui->skipWizardCheckBox->isChecked());
+        if (!m_hideAdvanced)
+            settings->set("IgnoreJavaWizard", m_ui->skipWizardCheckBox->isChecked());
         settings->set("AutomaticJavaSwitch", m_ui->autodetectJavaCheckBox->isChecked());
         settings->set("AutomaticJavaDownload", m_ui->autodownloadJavaCheckBox->isChecked());
     }
@@ -225,7 +236,8 @@ void JavaSettingsWidget::saveSettings()
             settings->set("MinMemAlloc", max);
             settings->set("MaxMemAlloc", min);
         }
-        settings->set("PermGen", m_ui->permGenSpinBox->value());
+        if (!m_hideAdvanced)
+            settings->set("PermGen", m_ui->permGenSpinBox->value());
         settings->set("LowMemWarning", m_ui->lowMemWarningCheckBox->isChecked());
     } else {
         settings->reset("MinMemAlloc");
@@ -240,7 +252,9 @@ void JavaSettingsWidget::saveSettings()
     if (m_instance != nullptr)
         settings->set("OverrideJavaArgs", javaArgs);
 
-    if (javaArgs) {
+    if (m_hideAdvanced) {
+        // los argumentos se guardan desde Avanzado
+    } else if (javaArgs) {
         settings->set("JvmArgs", m_ui->jvmArgsTextBox->toPlainText().replace("\n", " "));
     } else {
         settings->reset("JvmArgs");
@@ -270,14 +284,19 @@ void JavaSettingsWidget::onJavaTest()
         return;
 
     QString jvmArgs;
+    int permGen = m_ui->permGenSpinBox->value();
 
-    if (m_instance == nullptr || m_ui->javaArgumentsGroupBox->isChecked())
+    if (m_hideAdvanced) {
+        // pueden haberse cambiado en Avanzado sin guardar aún: se usa lo guardado
+        jvmArgs = APPLICATION->settings()->get("JvmArgs").toString();
+        permGen = APPLICATION->settings()->get("PermGen").toInt();
+    } else if (m_instance == nullptr || m_ui->javaArgumentsGroupBox->isChecked())
         jvmArgs = m_ui->jvmArgsTextBox->toPlainText().replace("\n", " ");
     else
         jvmArgs = APPLICATION->settings()->get("JvmArgs").toString();
 
     m_checker.reset(new JavaCommon::TestCheck(this, m_ui->javaPathTextBox->text(), jvmArgs, m_ui->minMemSpinBox->value(),
-                                              m_ui->maxMemSpinBox->value(), m_ui->permGenSpinBox->value()));
+                                              m_ui->maxMemSpinBox->value(), permGen));
     connect(m_checker.get(), &JavaCommon::TestCheck::finished, this, [this] { m_checker.reset(); });
     m_checker->run();
 }
