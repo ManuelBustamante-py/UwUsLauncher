@@ -14,6 +14,9 @@
  */
 
 #include "ModListView.h"
+#include <QApplication>
+#include <QPalette>
+#include "ui/widgets/UwUCat.h"
 #include <QDrag>
 #include <QHeaderView>
 #include <QMouseEvent>
@@ -58,6 +61,18 @@ void ModListView::setModel(QAbstractItemModel* model)
         for (int i = 1; i < head->count(); i++)
             head->setSectionResizeMode(i, QHeaderView::Interactive);
     }
+}
+
+void ModListView::paintEvent(QPaintEvent* event)
+{
+    QTreeView::paintEvent(event);
+    if (model() != nullptr && model()->rowCount(rootIndex()) > 0) {
+        return;
+    }
+    // UwUs: estado vacio con gatito
+    QPainter painter(viewport());
+    QColor gray = QApplication::palette().color(QPalette::Disabled, QPalette::Text);
+    UwUCat::paintEmptyState(painter, viewport()->rect(), tr("No hay nada aquí todavía. Arrastra archivos o usa Descargar."), gray);
 }
 
 void ModListView::setResizeModes(const QList<QHeaderView::ResizeMode>& modes)

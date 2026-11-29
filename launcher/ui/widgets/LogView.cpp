@@ -34,15 +34,32 @@
  */
 
 #include "LogView.h"
+#include <QApplication>
+#include <QPainter>
+#include <QPalette>
 #include <QScrollBar>
 #include <QTextBlock>
 #include <QTextDocumentFragment>
+#include "ui/widgets/UwUCat.h"
 
 LogView::LogView(QWidget* parent) : QPlainTextEdit(parent)
 {
     setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
     m_defaultFormat = new QTextCharFormat(currentCharFormat());
     setUndoRedoEnabled(false);
+    // UwUs: repinta el estado vacio cuando el contenido cambia
+    connect(document(), &QTextDocument::contentsChanged, viewport(), qOverload<>(&QWidget::update));
+}
+
+void LogView::paintEvent(QPaintEvent* event)
+{
+    QPlainTextEdit::paintEvent(event);
+    if (!document()->isEmpty()) {
+        return;
+    }
+    QPainter painter(viewport());
+    QColor gray = QApplication::palette().color(QPalette::Disabled, QPalette::Text);
+    UwUCat::paintEmptyState(painter, viewport()->rect(), tr("Aún no hay registro. Inicia la instancia para verlo aquí."), gray);
 }
 
 LogView::~LogView()

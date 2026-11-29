@@ -12,6 +12,7 @@
 #include <QPolygonF>
 #include <QRectF>
 #include <QSize>
+#include <QString>
 #include <QWidget>
 #include <QtGlobal>
 
@@ -77,6 +78,24 @@ inline void paint(QPainter& p, const QRectF& rect)
     paintSparkle(p, QPointF(30, 12), 2.0);
     paintSparkle(p, QPointF(60, 3.5), 2.2);
 
+    p.restore();
+}
+
+// Pinta un estado vacio: gatito centrado encima de un texto corto en gris, dentro de bounds.
+inline void paintEmptyState(QPainter& p, const QRect& bounds, const QString& text, const QColor& textColor)
+{
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing, true);
+    const QRect inner = bounds.adjusted(10, 10, -10, -10);
+    const QRect textBounds = p.fontMetrics().boundingRect(inner, Qt::AlignHCenter | Qt::TextWordWrap, text);
+    QRect textRect = textBounds;
+    textRect.moveCenter(bounds.center());
+    const QRect catRect(textRect.center().x() - 32, textRect.top() - 44, 64, 36);
+    if (catRect.top() >= 0) {
+        paint(p, QRectF(catRect));
+    }
+    p.setPen(textColor);
+    p.drawText(textRect, Qt::AlignHCenter | Qt::TextWordWrap, text);
     p.restore();
 }
 

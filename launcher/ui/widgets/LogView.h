@@ -29,6 +29,8 @@ class LogView : public QPlainTextEdit {
     void modelDestroyed(QObject* model);
 
    protected:
+    void paintEvent(QPaintEvent* event) override;
+
     QAbstractItemModel* m_model = nullptr;
     QTextCharFormat* m_defaultFormat = nullptr;
     bool m_scroll = false;
