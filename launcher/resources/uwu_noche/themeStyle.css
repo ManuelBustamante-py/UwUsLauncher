@@ -344,3 +344,12 @@ QPushButton[primary="true"] { background: #9fd3e6; color: #142030; border-color:
 QPushButton[primary="true"]:hover { background: #b8e0ee; border-color: #e6eef5; }
 QPushButton[primary="true"]:disabled { background: #3a4a63; color: #6b778a; border-color: #3a4a63; }
 QPushButton[danger="true"]:hover { border-color: #ff8fa8; color: #ff8fa8; }
+
+/* ---- Fase 3: botones de barra con clase, secciones plegables ---- */
+QToolBar QToolButton[primary="true"] { background: #9fd3e6; color: #142030; border: 1px solid #9fd3e6; font-weight: 600; }
+QToolBar QToolButton[primary="true"]:hover { background: #b8e0ee; border-color: #e6eef5; }
+QToolBar QToolButton[primary="true"]:disabled { background: #3a4a63; color: #6b778a; border-color: #3a4a63; }
+QToolBar QToolButton[danger="true"]:hover { border-color: #ff8fa8; color: #ff8fa8; }
+QToolButton[collapsibleHeader="true"] { border: none; background: transparent; color: #e6eef5; padding: 6px 2px; text-align: left; }
+QToolButton[collapsibleHeader="true"]:hover { color: #9fd3e6; }
+QToolButton[collapsibleHeader="true"]:checked { color: #9fd3e6; background: transparent; }

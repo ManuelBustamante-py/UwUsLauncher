@@ -41,6 +41,7 @@
 #include <QItemSelectionModel>
 #include <QMenu>
 #include <QPushButton>
+#include <QToolButton>
 
 #include <QDebug>
 
@@ -82,6 +83,15 @@ AccountListPage::AccountListPage(QWidget* parent) : QMainWindow(parent), ui(new 
     connect(m_accounts, &AccountList::defaultAccountChanged, this, &AccountListPage::listChanged);
 
     updateButtonStates();
+
+    // UwUs: "Añadir cuenta de Microsoft" como botón principal y "Quitar" en estilo peligro.
+    // La barra crea sus propios botones a partir de las acciones, así que se buscan por texto.
+    for (auto* button : ui->toolBar->findChildren<QToolButton*>()) {
+        if (button->text() == ui->actionAddMicrosoft->text())
+            button->setProperty("primary", true);
+        else if (button->text() == ui->actionRemove->text())
+            button->setProperty("danger", true);
+    }
 
     // Xbox authentication won't work without a client identifier, so disable the button if it is missing
     if (~APPLICATION->capabilities() & Application::SupportsMSA) {
