@@ -55,7 +55,7 @@ class JavaPage : public QWidget, public BasePage {
     explicit JavaPage(QWidget* parent = 0);
     ~JavaPage();
 
-    QString displayName() const override { return tr("Java"); }
+    QString displayName() const override { return tr("Java y memoria"); }
     QIcon icon() const override { return QIcon::fromTheme("java"); }
     QString id() const override { return "java-settings"; }
     QString helpPage() const override { return "Java-settings"; }

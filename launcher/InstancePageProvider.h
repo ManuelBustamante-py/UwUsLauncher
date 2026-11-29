@@ -26,9 +26,10 @@ class InstancePageProvider : protected QObject, public BasePageProvider {
     virtual ~InstancePageProvider() = default;
     virtual QList<BasePage*> getPages() override
     {
+        // UwUs: orden "lo que se busca al editar primero": Ajustes, Versión, Mods, Recursos, Mundos... y los registros al final
         QList<BasePage*> values;
-        values.append(new LogPage(inst));
         MinecraftInstance* onesix = dynamic_cast<MinecraftInstance*>(inst);
+        values.append(new InstanceSettingsPage(onesix));
         values.append(new VersionPage(onesix));
         values.append(ManagedPackPage::createPage(onesix));
         auto modsPage = new ModFolderPage(onesix, onesix->loaderModList());
@@ -37,15 +38,15 @@ class InstancePageProvider : protected QObject, public BasePageProvider {
         values.append(new CoreModFolderPage(onesix, onesix->coreModList()));
         values.append(new NilModFolderPage(onesix, onesix->nilModList()));
         values.append(new ResourcePackPage(onesix, onesix->resourcePackList()));
-        values.append(new GlobalDataPackPage(onesix));
         values.append(new TexturePackPage(onesix, onesix->texturePackList()));
         values.append(new ShaderPackPage(onesix, onesix->shaderPackList()));
-        values.append(new NotesPage(onesix));
+        values.append(new GlobalDataPackPage(onesix));
         values.append(new WorldListPage(onesix, onesix->worldList()));
         values.append(new ServersPage(onesix));
         values.append(new ScreenshotsPage(FS::PathCombine(onesix->gameRoot(), "screenshots")));
-        values.append(new InstanceSettingsPage(onesix));
-        values.append(new OtherLogsPage("logs", tr("Other Logs"), "Other-Logs", inst));
+        values.append(new NotesPage(onesix));
+        values.append(new LogPage(inst));
+        values.append(new OtherLogsPage("logs", tr("Otros registros"), "Other-Logs", inst));
         return values;
     }
 

@@ -39,15 +39,28 @@
       </property>
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
+        <widget class="QLabel" name="apiWarningHint">
+         <property name="text">
+          <string>Opciones técnicas. Cámbialas solo si sabes lo que haces o si te lo pide alguien que te ayuda con un error. Vacío = valor predeterminado.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+         <property name="hint" stdset="0">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QGroupBox" name="groupBox_paste">
          <property name="title">
-          <string>&amp;Pastebin Service</string>
+          <string>Servicio de &amp;pastebin</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_3">
           <item>
            <widget class="QLabel" name="pasteServiceTypeLabel">
             <property name="text">
-             <string>Paste Service &amp;Type</string>
+             <string>&amp;Tipo de servicio</string>
             </property>
             <property name="buddy">
              <cstring>pasteTypeComboBox</cstring>
@@ -67,7 +80,7 @@
           <item>
            <widget class="QLabel" name="baseURLLabel">
             <property name="text">
-             <string>Base &amp;URL</string>
+             <string>&amp;URL base</string>
             </property>
             <property name="buddy">
              <cstring>baseURLEntry</cstring>
@@ -77,7 +90,7 @@
           <item>
            <widget class="QLineEdit" name="baseURLEntry">
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
             <property name="clearButtonEnabled">
              <bool>true</bool>
@@ -87,7 +100,7 @@
           <item>
            <widget class="QLabel" name="baseURLNote">
             <property name="text">
-             <string>Note: you probably want to change or clear the Base URL after changing the paste service type.</string>
+             <string>Si cambias el tipo de servicio, seguramente tengas que cambiar o vaciar la URL base.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -100,13 +113,13 @@
        <item>
         <widget class="QGroupBox" name="groupBox_meta">
          <property name="title">
-          <string>Meta&amp;data Server</string>
+          <string>Servidor de &amp;metadatos</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_5">
           <item>
            <widget class="QLabel" name="label_6">
             <property name="text">
-             <string>You can set this to a third-party metadata server to use patched libraries or other hacks.</string>
+             <string>Permite usar un servidor de metadatos de terceros con librerías parcheadas u otros cambios.</string>
             </property>
             <property name="textFormat">
              <enum>Qt::RichText</enum>
@@ -122,7 +135,7 @@
           <item>
            <widget class="QLineEdit" name="metaURL">
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
            </widget>
           </item>
@@ -132,13 +145,13 @@
        <item>
         <widget class="QGroupBox" name="groupBox_assets">
          <property name="title">
-          <string>Assets Server</string>
+          <string>Servidor de assets</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_6">
           <item>
            <widget class="QLabel" name="label_7">
             <property name="text">
-             <string>You can set this to another server if you have problems with downloading assets.</string>
+             <string>Cámbialo solo si tienes problemas al descargar los assets del juego.</string>
             </property>
             <property name="textFormat">
              <enum>Qt::RichText</enum>
@@ -154,7 +167,7 @@
           <item>
            <widget class="QLineEdit" name="resourceURL">
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
            </widget>
           </item>
@@ -164,13 +177,13 @@
        <item>
         <widget class="QGroupBox" name="groupBox_fmllibs">
          <property name="title">
-          <string>Legacy FML Libraries Server</string>
+          <string>Servidor de librerías FML antiguas</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_8">
           <item>
            <widget class="QLabel" name="label">
             <property name="text">
-             <string>You can set this to another server if you have problems with downloading legacy FML libraries (Minecraft 1.5.2 and earlier).</string>
+             <string>Cámbialo solo si tienes problemas al descargar las librerías FML antiguas (Minecraft 1.5.2 o anterior).</string>
             </property>
             <property name="textFormat">
              <enum>Qt::RichText</enum>
@@ -204,14 +217,14 @@
           <item>
            <widget class="QLineEdit" name="userAgentLineEdit">
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QLabel" name="userAgentLabel">
             <property name="text">
-             <string>Enter a custom User Agent here. The special string $LAUNCHER_VER will be replaced with the version of the launcher.</string>
+             <string>User-Agent personalizado. El texto $LAUNCHER_VER se sustituye por la versión del launcher.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -224,13 +237,13 @@
        <item>
         <widget class="QGroupBox" name="groupBox_msa">
          <property name="title">
-          <string>&amp;API Keys</string>
+          <string>&amp;Claves de API</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
            <widget class="QLabel" name="msaClientIDLabel">
             <property name="text">
-             <string>&amp;Microsoft Authentication</string>
+             <string>Autenticación de &amp;Microsoft</string>
             </property>
             <property name="textFormat">
              <enum>Qt::RichText</enum>
@@ -249,14 +262,14 @@
           <item>
            <widget class="QLineEdit" name="msaClientID">
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QLabel" name="label_3">
             <property name="text">
-             <string>Note: you probably don't need to set this if logging in via Microsoft Authentication already works.</string>
+             <string>Si ya puedes iniciar sesión con Microsoft, no hace falta cambiarlo.</string>
             </property>
             <property name="textFormat">
              <enum>Qt::RichText</enum>
@@ -307,14 +320,14 @@
              <bool>true</bool>
             </property>
             <property name="placeholderText">
-             <string>Use None</string>
+             <string>Ninguno</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QLabel" name="label_8">
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Note: you only need to set this to access private data. Read the &lt;a href=&quot;https://docs.modrinth.com/api/#authentication&quot;&gt;documentation&lt;/a&gt; for more information.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Solo hace falta para acceder a datos privados. Más información en la &lt;a href=&quot;https://docs.modrinth.com/api/#authentication&quot;&gt;documentación&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -365,14 +378,14 @@
              <bool>true</bool>
             </property>
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QLabel" name="label_10">
             <property name="text">
-             <string>Note: you probably don't need to set this if CurseForge already works.</string>
+             <string>Si CurseForge ya funciona, no hace falta cambiarlo.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -382,7 +395,7 @@
           <item>
            <widget class="QCheckBox" name="FallbackMRBlockedMods">
             <property name="text">
-             <string>Enable fallback to Modrinth for blocked mods</string>
+             <string>Usar Modrinth si un mod está bloqueado en CurseForge</string>
             </property>
            </widget>
           </item>
@@ -415,14 +428,14 @@
           <item>
            <widget class="QLineEdit" name="technicClientID">
             <property name="placeholderText">
-             <string>Use Default</string>
+             <string>Predeterminado</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QLabel" name="label_11">
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Note: you only need to set this to access private data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Solo hace falta para acceder a datos privados.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>

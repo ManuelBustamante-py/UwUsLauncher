@@ -39,6 +39,9 @@
 
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QSignalBlocker>
+#include <QSlider>
+#include <algorithm>
 #include "Application.h"
 #include "BuildConfig.h"
 #include "FileSystem.h"
@@ -80,6 +83,11 @@ JavaSettingsWidget::JavaSettingsWidget(BaseInstance* instance, QWidget* parent)
         m_ui->memoryGroupBox->setCheckable(true);
         m_ui->javaArgumentsGroupBox->setCheckable(true);
 
+        // UwUs: en la instancia, la casilla del título de cada grupo es el interruptor "personalizar"
+        m_ui->javaInstallationGroupBox->setTitle(tr("Personalizar &instalación de Java"));
+        m_ui->memoryGroupBox->setTitle(tr("Personalizar &memoria"));
+        m_ui->javaArgumentsGroupBox->setTitle(tr("Personalizar argumen&tos de Java"));
+
         SettingsObject* settings = m_instance->settings();
 
         connect(settings->getSetting("OverrideJavaLocation").get(), &Setting::SettingChanged, m_ui->javaInstallationGroupBox,
@@ -104,6 +112,20 @@ JavaSettingsWidget::JavaSettingsWidget(BaseInstance* instance, QWidget* parent)
 
     connect(m_ui->maxMemSpinBox, &QSpinBox::valueChanged, this, &JavaSettingsWidget::updateThresholds);
     connect(m_ui->minMemSpinBox, &QSpinBox::valueChanged, this, &JavaSettingsWidget::updateThresholds);
+
+    // UwUs: deslizador de memoria máxima en GB (valores típicos 2/4/6/8 GB), sincronizado con el campo en MiB
+    {
+        const int totalGiB = static_cast<int>(HardwareInfo::totalRamMiB() / 1024);
+        m_ui->maxMemSlider->setMaximum(std::clamp(totalGiB, 8, 64));
+    }
+    connect(m_ui->maxMemSlider, &QSlider::valueChanged, this, [this](int gib) {
+        if (qRound(m_ui->maxMemSpinBox->value() / 1024.0) != gib)
+            m_ui->maxMemSpinBox->setValue(gib * 1024);
+    });
+    connect(m_ui->maxMemSpinBox, &QSpinBox::valueChanged, this, [this](int mib) {
+        const QSignalBlocker blocker(m_ui->maxMemSlider);
+        m_ui->maxMemSlider->setValue(qRound(mib / 1024.0));
+    });
 
     loadSettings();
     updateThresholds();
@@ -227,7 +249,7 @@ void JavaSettingsWidget::saveSettings()
 
 void JavaSettingsWidget::onJavaBrowse()
 {
-    QString rawPath = QFileDialog::getOpenFileName(this, tr("Find Java executable"));
+    QString rawPath = QFileDialog::getOpenFileName(this, tr("Buscar el ejecutable de Java"));
 
     // do not allow current dir - it's dirty. Do not allow dirs that don't exist
     if (rawPath.isEmpty()) {
@@ -267,7 +289,7 @@ void JavaSettingsWidget::onJavaAutodetect()
         return;
     }
 
-    VersionSelectDialog versionDialog(APPLICATION->javalist(), tr("Select a Java version"), this, true);
+    VersionSelectDialog versionDialog(APPLICATION->javalist(), tr("Elegir una versión de Java"), this, true);
     versionDialog.setResizeOn(2);
     versionDialog.exec();
 
@@ -295,13 +317,13 @@ void JavaSettingsWidget::updateThresholds()
 
     if (maxMem >= sysMiB) {
         m_ui->labelMaxMemNotice->setText(
-            QString("<span style='color:red'>%1</span>").arg(tr("Your maximum memory allocation exceeds your system memory capacity.")));
+            QString("<span style='color:red'>%1</span>").arg(tr("La memoria máxima supera la RAM de tu equipo.")));
         m_ui->labelMaxMemNotice->show();
     } else if (maxMem > (sysMiB * 0.9)) {
-        m_ui->labelMaxMemNotice->setText(warningColour.arg(tr("Your maximum memory allocation is close to your system memory capacity.")));
+        m_ui->labelMaxMemNotice->setText(warningColour.arg(tr("La memoria máxima está cerca de la RAM total de tu equipo.")));
         m_ui->labelMaxMemNotice->show();
     } else if (maxMem < minMem) {
-        m_ui->labelMaxMemNotice->setText(warningColour.arg(tr("Your maximum memory allocation is below the minimum memory allocation.")));
+        m_ui->labelMaxMemNotice->setText(warningColour.arg(tr("La memoria máxima es menor que la memoria inicial.")));
         m_ui->labelMaxMemNotice->show();
     } else {
         m_ui->labelMaxMemNotice->hide();

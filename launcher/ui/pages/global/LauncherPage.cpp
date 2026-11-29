@@ -90,7 +90,7 @@ bool LauncherPage::apply()
 
 void LauncherPage::on_instDirBrowseBtn_clicked()
 {
-    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Instance Folder"), ui->instDirTextBox->text());
+    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Carpeta de instancias"), ui->instDirTextBox->text());
 
     // do not allow current dir - it's dirty. Do not allow dirs that don't exist
     if (!raw_dir.isEmpty() && QDir(raw_dir).exists()) {
@@ -133,7 +133,7 @@ void LauncherPage::on_instDirBrowseBtn_clicked()
 
 void LauncherPage::on_iconsDirBrowseBtn_clicked()
 {
-    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Icons Folder"), ui->iconsDirTextBox->text());
+    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Carpeta de iconos"), ui->iconsDirTextBox->text());
 
     // do not allow current dir - it's dirty. Do not allow dirs that don't exist
     if (!raw_dir.isEmpty() && QDir(raw_dir).exists()) {
@@ -144,7 +144,7 @@ void LauncherPage::on_iconsDirBrowseBtn_clicked()
 
 void LauncherPage::on_modsDirBrowseBtn_clicked()
 {
-    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Mods Folder"), ui->modsDirTextBox->text());
+    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Carpeta de mods centrales"), ui->modsDirTextBox->text());
 
     // do not allow current dir - it's dirty. Do not allow dirs that don't exist
     if (!raw_dir.isEmpty() && QDir(raw_dir).exists()) {
@@ -155,7 +155,7 @@ void LauncherPage::on_modsDirBrowseBtn_clicked()
 
 void LauncherPage::on_downloadsDirBrowseBtn_clicked()
 {
-    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Downloads Folder"), ui->downloadsDirTextBox->text());
+    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Carpeta de descargas"), ui->downloadsDirTextBox->text());
 
     if (!raw_dir.isEmpty() && QDir(raw_dir).exists()) {
         QString cooked_dir = FS::NormalizePath(raw_dir);
@@ -165,7 +165,7 @@ void LauncherPage::on_downloadsDirBrowseBtn_clicked()
 
 void LauncherPage::on_javaDirBrowseBtn_clicked()
 {
-    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Java Folder"), ui->javaDirTextBox->text());
+    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Carpeta de Java"), ui->javaDirTextBox->text());
 
     if (!raw_dir.isEmpty() && QDir(raw_dir).exists()) {
         QString cooked_dir = FS::NormalizePath(raw_dir);
@@ -175,7 +175,7 @@ void LauncherPage::on_javaDirBrowseBtn_clicked()
 
 void LauncherPage::on_skinsDirBrowseBtn_clicked()
 {
-    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Skins Folder"), ui->skinsDirTextBox->text());
+    QString raw_dir = QFileDialog::getExistingDirectory(this, tr("Carpeta de skins"), ui->skinsDirTextBox->text());
 
     // do not allow current dir - it's dirty. Do not allow dirs that don't exist
     if (!raw_dir.isEmpty() && QDir(raw_dir).exists()) {
@@ -246,6 +246,7 @@ void LauncherPage::applySettings()
     s->set("ModDependenciesDisabled", !ui->dependenciesEnableBtn->isChecked());
     s->set("ShowModIncompat", ui->showModIncompatCheckBox->isChecked());
     s->set("SkipModpackUpdatePrompt", !ui->modpackUpdatePromptBtn->isChecked());
+    s->set("ShowLegacyModpackPlatforms", ui->showLegacyPlatformsCheckBox->isChecked());
 }
 void LauncherPage::loadSettings()
 {
@@ -296,6 +297,7 @@ void LauncherPage::loadSettings()
     ui->dependenciesEnableBtn->setChecked(!s->get("ModDependenciesDisabled").toBool());
     ui->showModIncompatCheckBox->setChecked(s->get("ShowModIncompat").toBool());
     ui->modpackUpdatePromptBtn->setChecked(!s->get("SkipModpackUpdatePrompt").toBool());
+    ui->showLegacyPlatformsCheckBox->setChecked(s->get("ShowLegacyModpackPlatforms").toBool());
 }
 
 void LauncherPage::retranslate()

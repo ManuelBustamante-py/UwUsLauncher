@@ -65,14 +65,14 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
         m_javaSettings = new JavaSettingsWidget(m_instance, this);
         m_ui->javaScrollArea->setWidget(m_javaSettings);
 
-        m_ui->showGameTime->setText(tr("Show time &playing this instance"));
-        m_ui->recordGameTime->setText(tr("&Record time playing this instance"));
+        m_ui->showGameTime->setText(tr("Mostrar el tiempo de juego de esta &instancia"));
+        m_ui->recordGameTime->setText(tr("&Registrar el tiempo de juego de esta instancia"));
         m_ui->showGlobalGameTime->hide();
         m_ui->showGameTimeWithoutDays->hide();
 
         m_ui->maximizedWarning->setText(
-            tr("<span style=\" font-weight:600; color:#f5c211;\">Warning</span><span style=\" color:#f5c211;\">: The maximized option is "
-               "not fully supported on this Minecraft version.</span>"));
+            tr("<span style=\" font-weight:600; color:#ffd38f;\">Atención</span><span style=\" color:#ffd38f;\">: iniciar maximizado "
+               "no funciona del todo en esta versión de Minecraft.</span>"));
 
         m_ui->consoleSettingsBox->setCheckable(true);
         m_ui->windowSizeGroupBox->setCheckable(true);
@@ -80,6 +80,14 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
         m_ui->perfomanceGroupBox->setCheckable(true);
         m_ui->gameTimeGroupBox->setCheckable(true);
         m_ui->legacySettingsGroupBox->setCheckable(true);
+
+        // UwUs: en la instancia, la casilla del título de cada grupo es el interruptor "personalizar"
+        m_ui->windowSizeGroupBox->setTitle(tr("Personalizar &ventana del juego"));
+        m_ui->consoleSettingsBox->setTitle(tr("Personalizar &consola"));
+        m_ui->gameTimeGroupBox->setTitle(tr("Personalizar &tiempo de juego"));
+        m_ui->nativeWorkaroundsGroupBox->setTitle(tr("Personalizar librerías &nativas"));
+        m_ui->perfomanceGroupBox->setTitle(tr("Personalizar &rendimiento"));
+        m_ui->legacySettingsGroupBox->setTitle(tr("Personalizar arreglos para versiones &antiguas"));
 
         m_quickPlaySingleplayer = m_instance->traits().contains("feature:is_quick_play_singleplayer");
         if (m_quickPlaySingleplayer) {
@@ -133,12 +141,12 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
 
     if (!(APPLICATION->capabilities() & Application::SupportsGameMode)) {
         m_ui->enableFeralGamemodeCheck->setDisabled(true);
-        m_ui->enableFeralGamemodeCheck->setToolTip(tr("Feral Interactive's GameMode could not be found on your system."));
+        m_ui->enableFeralGamemodeCheck->setToolTip(tr("No se encontró GameMode de Feral Interactive en el sistema."));
     }
 
     if (!(APPLICATION->capabilities() & Application::SupportsMangoHud)) {
         m_ui->enableMangoHud->setEnabled(false);
-        m_ui->enableMangoHud->setToolTip(tr("MangoHud could not be found on your system."));
+        m_ui->enableMangoHud->setToolTip(tr("No se encontró MangoHud en el sistema."));
     }
 
     connect(m_ui->useNativeOpenALCheck, &QAbstractButton::toggled, m_ui->lineEditOpenALPath, &QWidget::setEnabled);
@@ -206,14 +214,14 @@ void MinecraftSettingsWidget::loadSettings()
 #ifdef Q_OS_LINUX
     m_ui->lineEditGLFWPath->setPlaceholderText(APPLICATION->m_detectedGLFWPath);
 #else
-    m_ui->lineEditGLFWPath->setPlaceholderText(tr("Path to %1 library file").arg(BuildConfig.GLFW_LIBRARY_NAME));
+    m_ui->lineEditGLFWPath->setPlaceholderText(tr("Ruta al archivo de la librería %1").arg(BuildConfig.GLFW_LIBRARY_NAME));
 #endif
     m_ui->useNativeOpenALCheck->setChecked(settings->get("UseNativeOpenAL").toBool());
     m_ui->lineEditOpenALPath->setText(settings->get("CustomOpenALPath").toString().trimmed());
 #ifdef Q_OS_LINUX
     m_ui->lineEditOpenALPath->setPlaceholderText(APPLICATION->m_detectedOpenALPath);
 #else
-    m_ui->lineEditOpenALPath->setPlaceholderText(tr("Path to %1 library file").arg(BuildConfig.OPENAL_LIBRARY_NAME));
+    m_ui->lineEditOpenALPath->setPlaceholderText(tr("Ruta al archivo de la librería %1").arg(BuildConfig.OPENAL_LIBRARY_NAME));
 #endif
 
     // Performance
@@ -558,7 +566,7 @@ void MinecraftSettingsWidget::saveDataPacksPath()
 
 void MinecraftSettingsWidget::selectDataPacksFolder()
 {
-    QString path = QFileDialog::getExistingDirectory(this, tr("Select Global Data Packs Folder"), m_instance->gameRoot());
+    QString path = QFileDialog::getExistingDirectory(this, tr("Elegir la carpeta de data packs globales"), m_instance->gameRoot());
 
     if (path.isEmpty())
         return;

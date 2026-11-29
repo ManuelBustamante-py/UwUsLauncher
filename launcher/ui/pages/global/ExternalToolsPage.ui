@@ -39,15 +39,28 @@
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_3">
        <item>
+        <widget class="QLabel" name="externalToolsHint">
+         <property name="text">
+          <string>Herramientas opcionales para usuarios avanzados. No hacen falta para jugar.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+         <property name="hint" stdset="0">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QGroupBox" name="editorsBox">
          <property name="title">
-          <string>&amp;Editors</string>
+          <string>&amp;Editores</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_2">
           <item>
            <widget class="QLabel" name="label_3">
             <property name="text">
-             <string>&amp;Text Editor</string>
+             <string>Editor de &amp;texto</string>
             </property>
             <property name="buddy">
              <cstring>jsonEditorTextBox</cstring>
@@ -62,7 +75,7 @@
             <item>
              <widget class="QPushButton" name="jsonEditorBrowseBtn">
               <property name="text">
-               <string>Browse</string>
+               <string>Examinar…</string>
               </property>
              </widget>
             </item>
@@ -71,7 +84,7 @@
           <item>
            <widget class="QLabel" name="label_4">
             <property name="text">
-             <string>Used to edit component JSON files.</string>
+             <string>Se usa para editar los archivos JSON de los componentes.</string>
             </property>
            </widget>
           </item>
@@ -109,7 +122,7 @@
             <item>
              <widget class="QPushButton" name="mceditPathBtn">
               <property name="text">
-               <string>Browse</string>
+               <string>Examinar…</string>
               </property>
              </widget>
             </item>
@@ -124,7 +137,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Check</string>
+             <string>Comprobar</string>
             </property>
            </widget>
           </item>
@@ -141,13 +154,13 @@
        <item>
         <widget class="QGroupBox" name="profilersBox">
          <property name="title">
-          <string>&amp;Profilers</string>
+          <string>&amp;Perfiladores</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
            <widget class="QLabel" name="labelJsonEditor">
             <property name="text">
-             <string>Profilers are accessible through the Launch dropdown menu.</string>
+             <string>Los perfiladores se usan desde el menú desplegable de «Iniciar».</string>
             </property>
             <property name="buddy">
              <cstring>jsonEditorTextBox</cstring>
@@ -188,7 +201,7 @@
             <item>
              <widget class="QPushButton" name="jprofilerPathBtn">
               <property name="text">
-               <string>Browse</string>
+               <string>Examinar…</string>
               </property>
              </widget>
             </item>
@@ -203,7 +216,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Check</string>
+             <string>Comprobar</string>
             </property>
            </widget>
           </item>
@@ -248,7 +261,7 @@
             <item>
              <widget class="QPushButton" name="jvisualvmPathBtn">
               <property name="text">
-               <string>Browse</string>
+               <string>Examinar…</string>
               </property>
              </widget>
             </item>
@@ -263,7 +276,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Check</string>
+             <string>Comprobar</string>
             </property>
            </widget>
           </item>

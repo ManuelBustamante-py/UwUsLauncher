@@ -15,12 +15,267 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,1">
    <item>
+    <widget class="QGroupBox" name="memoryGroupBox">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="title">
+      <string>&amp;Memoria</string>
+     </property>
+     <property name="checkable">
+      <bool>false</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <item>
+       <layout class="QFormLayout" name="formLayout">
+        <item row="2" column="0">
+         <widget class="QLabel" name="labelMinMem">
+          <property name="text">
+           <string>Memoria &amp;inicial:</string>
+          </property>
+          <property name="buddy">
+           <cstring>minMemSpinBox</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QSpinBox" name="minMemSpinBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="toolTip">
+             <string>Memoria con la que arranca Minecraft.</string>
+            </property>
+            <property name="suffix">
+             <string notr="true"> MiB</string>
+            </property>
+            <property name="minimum">
+             <number>8</number>
+            </property>
+            <property name="maximum">
+             <number>1048576</number>
+            </property>
+            <property name="singleStep">
+             <number>128</number>
+            </property>
+            <property name="value">
+             <number>256</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label">
+            <property name="text">
+             <string>(-Xms)</string>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="0" column="0">
+         <widget class="QLabel" name="labelMaxMem">
+          <property name="text">
+           <string>Memoria má&amp;xima:</string>
+          </property>
+          <property name="buddy">
+           <cstring>maxMemSpinBox</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QSlider" name="maxMemSlider">
+            <property name="minimumSize">
+             <size>
+              <width>160</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="toolTip">
+             <string>Valores típicos: 2 GB (vanilla), 4 GB (pocos mods), 6–8 GB (modpacks grandes).</string>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>16</number>
+            </property>
+            <property name="singleStep">
+             <number>1</number>
+            </property>
+            <property name="pageStep">
+             <number>2</number>
+            </property>
+            <property name="value">
+             <number>1</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="tickPosition">
+             <enum>QSlider::TicksBelow</enum>
+            </property>
+            <property name="tickInterval">
+             <number>2</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="maxMemSpinBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="toolTip">
+             <string>Cuánta RAM puede usar Minecraft como máximo.</string>
+            </property>
+            <property name="suffix">
+             <string notr="true"> MiB</string>
+            </property>
+            <property name="minimum">
+             <number>8</number>
+            </property>
+            <property name="maximum">
+             <number>1048576</number>
+            </property>
+            <property name="singleStep">
+             <number>128</number>
+            </property>
+            <property name="value">
+             <number>1024</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_2">
+            <property name="text">
+             <string>(-Xmx)</string>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="label_11">
+          <property name="text">
+           <string>&amp;PermGen:</string>
+          </property>
+          <property name="buddy">
+           <cstring>permGenSpinBox</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <layout class="QHBoxLayout" name="horizontalLayout_6">
+          <item>
+           <widget class="QSpinBox" name="permGenSpinBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="toolTip">
+             <string>Memoria para las clases de Java cargadas. Solo se usa con Java 7 o anterior (Minecraft 1.7 o anterior).</string>
+            </property>
+            <property name="suffix">
+             <string notr="true"> MiB</string>
+            </property>
+            <property name="minimum">
+             <number>4</number>
+            </property>
+            <property name="maximum">
+             <number>1048576</number>
+            </property>
+            <property name="singleStep">
+             <number>8</number>
+            </property>
+            <property name="value">
+             <number>64</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_3">
+            <property name="text">
+             <string>(-XX:PermSize) · solo Minecraft 1.7 o anterior</string>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="maxMemHint">
+          <property name="text">
+           <string>Cuánta RAM puede usar Minecraft. Con 4–6 GB basta para la mayoría de modpacks; 2 GB para jugar sin mods.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="hint" stdset="0">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="minMemHint">
+          <property name="text">
+           <string>Memoria reservada al arrancar. Normalmente no hace falta cambiarla.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="hint" stdset="0">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="lowMemWarningCheckBox">
+        <property name="text">
+         <string>Avisar si no hay memoria libre suficiente</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelMaxMemNotice">
+        <property name="text">
+         <string>Aviso de memoria</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="javaInstallationGroupBox">
      <property name="enabled">
       <bool>true</bool>
      </property>
      <property name="title">
-      <string>Java Insta&amp;llation</string>
+      <string>&amp;Instalación de Java</string>
      </property>
      <property name="checkable">
       <bool>false</bool>
@@ -32,7 +287,7 @@
       <item row="7" column="0">
        <widget class="QCheckBox" name="autodetectJavaCheckBox">
         <property name="text">
-         <string>Auto-&amp;detect Java version</string>
+         <string>Detectar &amp;Java automáticamente</string>
         </property>
        </widget>
       </item>
@@ -41,14 +296,14 @@
         <item>
          <widget class="QPushButton" name="javaDetectBtn">
           <property name="text">
-           <string>&amp;Detect</string>
+           <string>&amp;Detectar</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QPushButton" name="javaBrowseBtn">
           <property name="text">
-           <string>&amp;Browse</string>
+           <string>E&amp;xaminar…</string>
           </property>
          </widget>
         </item>
@@ -72,14 +327,14 @@
         <item>
          <widget class="QPushButton" name="javaTestBtn">
           <property name="text">
-           <string>Test S&amp;ettings</string>
+           <string>&amp;Probar</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QPushButton" name="javaDownloadBtn">
           <property name="text">
-           <string>Open Java &amp;Downloader</string>
+           <string>Abrir el descar&amp;gador de Java</string>
           </property>
          </widget>
         </item>
@@ -117,20 +372,33 @@
       <item row="8" column="0">
        <widget class="QCheckBox" name="autodownloadJavaCheckBox">
         <property name="toolTip">
-         <string>Automatically downloads and selects the Java build recommended by Mojang.</string>
+         <string>Descarga y elige automáticamente el Java recomendado por Mojang.</string>
         </property>
         <property name="text">
-         <string>Auto-download &amp;Mojang Java</string>
+         <string>Descargar automáticamente el Java &amp;recomendado</string>
+        </property>
+       </widget>
+      </item>
+      <item row="11" column="0">
+       <widget class="QLabel" name="javaInstallationHint">
+        <property name="text">
+         <string>Con la detección y la descarga automáticas el launcher elige la versión correcta para cada Minecraft. El ejecutable solo hace falta si quieres usar una instalación concreta.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="hint" stdset="0">
+         <bool>true</bool>
         </property>
        </widget>
       </item>
       <item row="4" column="0">
        <widget class="QCheckBox" name="skipCompatibilityCheckBox">
         <property name="toolTip">
-         <string>If enabled, the launcher will not check if an instance is compatible with the selected Java version.</string>
+         <string>Si se activa, el launcher no comprueba si la instancia es compatible con el Java elegido.</string>
         </property>
         <property name="text">
-         <string>Skip Java compatibility checks</string>
+         <string>Saltar las comprobaciones de compatibilidad de Java</string>
         </property>
        </widget>
       </item>
@@ -140,7 +408,7 @@
       <item row="0" column="0">
        <widget class="QLabel" name="label_4">
         <property name="text">
-         <string>Java &amp;Executable</string>
+         <string>&amp;Ejecutable de Java</string>
         </property>
         <property name="buddy">
          <cstring>javaPathTextBox</cstring>
@@ -150,10 +418,10 @@
       <item row="5" column="0">
        <widget class="QCheckBox" name="skipWizardCheckBox">
         <property name="toolTip">
-         <string>If enabled, the launcher won't prompt you to choose a Java version if one is not found on startup.</string>
+         <string>Si se activa, el launcher no te pedirá elegir un Java al iniciar aunque no encuentre ninguno.</string>
         </property>
         <property name="text">
-         <string>Skip Java setup prompt on startup</string>
+         <string>No mostrar el asistente de Java al iniciar</string>
         </property>
        </widget>
       </item>
@@ -177,195 +445,12 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="memoryGroupBox">
-     <property name="enabled">
-      <bool>true</bool>
-     </property>
-     <property name="title">
-      <string>Memor&amp;y</string>
-     </property>
-     <property name="checkable">
-      <bool>false</bool>
-     </property>
-     <property name="checked">
-      <bool>false</bool>
-     </property>
-     <layout class="QVBoxLayout" name="verticalLayout_2">
-      <item>
-       <layout class="QFormLayout" name="formLayout">
-        <item row="0" column="0">
-         <widget class="QLabel" name="labelMinMem">
-          <property name="text">
-           <string>M&amp;inimum Memory Usage:</string>
-          </property>
-          <property name="buddy">
-           <cstring>minMemSpinBox</cstring>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <layout class="QHBoxLayout" name="horizontalLayout_3">
-          <item>
-           <widget class="QSpinBox" name="minMemSpinBox">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>The amount of memory Minecraft is started with.</string>
-            </property>
-            <property name="suffix">
-             <string notr="true"> MiB</string>
-            </property>
-            <property name="minimum">
-             <number>8</number>
-            </property>
-            <property name="maximum">
-             <number>1048576</number>
-            </property>
-            <property name="singleStep">
-             <number>128</number>
-            </property>
-            <property name="value">
-             <number>256</number>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="label">
-            <property name="text">
-             <string>(-Xms)</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item row="1" column="0">
-         <widget class="QLabel" name="labelMaxMem">
-          <property name="text">
-           <string>Ma&amp;ximum Memory Usage:</string>
-          </property>
-          <property name="buddy">
-           <cstring>maxMemSpinBox</cstring>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="1">
-         <layout class="QHBoxLayout" name="horizontalLayout_5">
-          <item>
-           <widget class="QSpinBox" name="maxMemSpinBox">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>The maximum amount of memory Minecraft is allowed to use.</string>
-            </property>
-            <property name="suffix">
-             <string notr="true"> MiB</string>
-            </property>
-            <property name="minimum">
-             <number>8</number>
-            </property>
-            <property name="maximum">
-             <number>1048576</number>
-            </property>
-            <property name="singleStep">
-             <number>128</number>
-            </property>
-            <property name="value">
-             <number>1024</number>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="label_2">
-            <property name="text">
-             <string>(-Xmx)</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item row="2" column="0">
-         <widget class="QLabel" name="label_11">
-          <property name="text">
-           <string>&amp;PermGen Size:</string>
-          </property>
-          <property name="buddy">
-           <cstring>permGenSpinBox</cstring>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <layout class="QHBoxLayout" name="horizontalLayout_6">
-          <item>
-           <widget class="QSpinBox" name="permGenSpinBox">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>The amount of memory available to store loaded Java classes.</string>
-            </property>
-            <property name="suffix">
-             <string notr="true"> MiB</string>
-            </property>
-            <property name="minimum">
-             <number>4</number>
-            </property>
-            <property name="maximum">
-             <number>1048576</number>
-            </property>
-            <property name="singleStep">
-             <number>8</number>
-            </property>
-            <property name="value">
-             <number>64</number>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="label_3">
-            <property name="text">
-             <string>(-XX:PermSize)</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-       </layout>
-      </item>
-      <item>
-       <widget class="QCheckBox" name="lowMemWarningCheckBox">
-        <property name="text">
-         <string>Warn when there is not enough free memory</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QLabel" name="labelMaxMemNotice">
-        <property name="text">
-         <string>Memory Notice</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <item>
     <widget class="QGroupBox" name="javaArgumentsGroupBox">
      <property name="enabled">
       <bool>true</bool>
      </property>
      <property name="title">
-      <string>Java Argumen&amp;ts</string>
+      <string>Argumen&amp;tos de Java (avanzado)</string>
      </property>
      <property name="checkable">
       <bool>false</bool>
@@ -392,8 +477,9 @@
   <tabstop>autodownloadJavaCheckBox</tabstop>
   <tabstop>javaTestBtn</tabstop>
   <tabstop>javaDownloadBtn</tabstop>
-  <tabstop>minMemSpinBox</tabstop>
+  <tabstop>maxMemSlider</tabstop>
   <tabstop>maxMemSpinBox</tabstop>
+  <tabstop>minMemSpinBox</tabstop>
   <tabstop>permGenSpinBox</tabstop>
   <tabstop>lowMemWarningCheckBox</tabstop>
   <tabstop>jvmArgsTextBox</tabstop>

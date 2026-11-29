@@ -52,8 +52,8 @@ class APIPage : public QWidget, public BasePage {
     explicit APIPage(QWidget* parent = 0);
     ~APIPage();
 
-    QString displayName() const override { return tr("Services"); }
-    QIcon icon() const override { return QIcon::fromTheme("worlds"); }
+    QString displayName() const override { return tr("Servicios y APIs"); }
+    QIcon icon() const override { return QIcon::fromTheme("server"); }
     QString id() const override { return "apis"; }
     QString helpPage() const override { return "APIs"; }
     virtual bool apply() override;

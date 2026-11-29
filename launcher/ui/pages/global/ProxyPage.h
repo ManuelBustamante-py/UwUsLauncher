@@ -53,7 +53,7 @@ class ProxyPage : public QWidget, public BasePage {
     explicit ProxyPage(QWidget* parent = 0);
     ~ProxyPage();
 
-    QString displayName() const override { return tr("Proxy"); }
+    QString displayName() const override { return tr("Red y proxy"); }
     QIcon icon() const override { return QIcon::fromTheme("proxy"); }
     QString id() const override { return "proxy-settings"; }
     QString helpPage() const override { return "Proxy-settings"; }
@@ -61,7 +61,7 @@ class ProxyPage : public QWidget, public BasePage {
     void retranslate() override;
 
    private slots:
-    void proxyGroupChanged(QAbstractButton* button);
+    void proxyTypeChanged(int index);
 
    private:
     void updateCheckboxStuff();

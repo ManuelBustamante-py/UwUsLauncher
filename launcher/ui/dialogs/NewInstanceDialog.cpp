@@ -175,16 +175,24 @@ QList<BasePage*> NewInstanceDialog::getPages()
 
     importPage = new ImportPage(this);
 
+    // UwUs: FTB, FTB Legacy, FTB App, Technic y ATLauncher se ocultan salvo que se active
+    // "ShowLegacyModpackPlatforms" (Ajustes > General > Mods y modpacks). No se eliminan.
+    const bool showLegacyPlatforms = APPLICATION->settings()->get("ShowLegacyModpackPlatforms").toBool();
+
     pages.append(new CustomPage(this));
     pages.append(importPage);
-    pages.append(new AtlPage(this));
+    if (showLegacyPlatforms)
+        pages.append(new AtlPage(this));
     if (APPLICATION->capabilities() & Application::SupportsFlame)
         pages.append(new FlamePage(this));
-    pages.append(new FtbPage(this));
-    pages.append(new LegacyFTB::Page(this));
-    pages.append(new FTBImportAPP::ImportFTBPage(this));
+    if (showLegacyPlatforms) {
+        pages.append(new FtbPage(this));
+        pages.append(new LegacyFTB::Page(this));
+        pages.append(new FTBImportAPP::ImportFTBPage(this));
+    }
     pages.append(new ModrinthPage(this));
-    pages.append(new TechnicPage(this));
+    if (showLegacyPlatforms)
+        pages.append(new TechnicPage(this));
 
     return pages;
 }

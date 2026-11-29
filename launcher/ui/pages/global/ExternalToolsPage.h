@@ -50,7 +50,7 @@ class ExternalToolsPage : public QWidget, public BasePage {
     explicit ExternalToolsPage(QWidget* parent = 0);
     ~ExternalToolsPage();
 
-    QString displayName() const override { return tr("Tools"); }
+    QString displayName() const override { return tr("Herramientas externas"); }
     QIcon icon() const override
     {
         auto icon = QIcon::fromTheme("externaltools");

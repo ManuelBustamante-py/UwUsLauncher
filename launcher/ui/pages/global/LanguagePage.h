@@ -49,7 +49,7 @@ class LanguagePage : public QWidget, public BasePage {
     explicit LanguagePage(QWidget* parent = 0);
     virtual ~LanguagePage();
 
-    QString displayName() const override { return tr("Language"); }
+    QString displayName() const override { return tr("Idioma"); }
     QIcon icon() const override { return QIcon::fromTheme("language"); }
     QString id() const override { return "language-settings"; }
     QString helpPage() const override { return "Language-settings"; }

@@ -51,7 +51,7 @@ class AppearancePage : public AppearanceWidget, public BasePage {
    public:
     explicit AppearancePage(QWidget* parent = nullptr) : AppearanceWidget(false, parent) { layout()->setContentsMargins(0, 0, 6, 0); }
 
-    QString displayName() const override { return tr("Appearance"); }
+    QString displayName() const override { return tr("Apariencia"); }
     QIcon icon() const override { return QIcon::fromTheme("appearance"); }
     QString id() const override { return "appearance-settings"; }
     QString helpPage() const override { return "Launcher-settings"; }

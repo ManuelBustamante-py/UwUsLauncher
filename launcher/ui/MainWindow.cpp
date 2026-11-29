@@ -1408,7 +1408,8 @@ void MainWindow::on_actionEditInstance_triggered()
         return;
 
     if (m_selectedInstance->canEdit()) {
-        APPLICATION->showInstanceWindow(m_selectedInstance);
+        // UwUs: "Editar" abre directamente la página de ajustes de la instancia (la consola sigue siendo la página por defecto al lanzar)
+        APPLICATION->showInstanceWindow(m_selectedInstance, "settings");
     } else {
         CustomMessageBox::selectable(this, tr("Instance not editable"),
                                      tr("This instance is not editable. It may be broken, invalid, or too old. Check logs for details."),

@@ -37,8 +37,7 @@
 #include "ProxyPage.h"
 #include "ui_ProxyPage.h"
 
-#include <QButtonGroup>
-#include <QTabBar>
+#include <QComboBox>
 
 #include "Application.h"
 #include "settings/SettingsObject.h"
@@ -49,7 +48,7 @@ ProxyPage::ProxyPage(QWidget* parent) : QWidget(parent), ui(new Ui::ProxyPage)
     loadSettings();
     updateCheckboxStuff();
 
-    connect(ui->proxyGroup, &QButtonGroup::buttonClicked, this, &ProxyPage::proxyGroupChanged);
+    connect(ui->proxyTypeComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &ProxyPage::proxyTypeChanged);
 }
 
 ProxyPage::~ProxyPage()
@@ -65,12 +64,14 @@ bool ProxyPage::apply()
 
 void ProxyPage::updateCheckboxStuff()
 {
-    bool enableEditing = ui->proxyHTTPBtn->isChecked() || ui->proxySOCKS5Btn->isChecked();
-    ui->proxyAddrBox->setEnabled(enableEditing);
-    ui->proxyAuthBox->setEnabled(enableEditing);
+    // 0 = Sistema, 1 = Ninguno, 2 = SOCKS5, 3 = HTTP
+    const int index = ui->proxyTypeComboBox->currentIndex();
+    const bool enableEditing = index == 2 || index == 3;
+    ui->proxyAddrBox->setVisible(enableEditing);
+    ui->proxyAuthBox->setVisible(enableEditing);
 }
 
-void ProxyPage::proxyGroupChanged([[maybe_unused]] QAbstractButton* button)
+void ProxyPage::proxyTypeChanged([[maybe_unused]] int index)
 {
     updateCheckboxStuff();
 }
@@ -81,14 +82,20 @@ void ProxyPage::applySettings()
 
     // Proxy
     QString proxyType = "None";
-    if (ui->proxyDefaultBtn->isChecked())
-        proxyType = "Default";
-    else if (ui->proxyNoneBtn->isChecked())
-        proxyType = "None";
-    else if (ui->proxySOCKS5Btn->isChecked())
-        proxyType = "SOCKS5";
-    else if (ui->proxyHTTPBtn->isChecked())
-        proxyType = "HTTP";
+    switch (ui->proxyTypeComboBox->currentIndex()) {
+        case 0:
+            proxyType = "Default";
+            break;
+        case 2:
+            proxyType = "SOCKS5";
+            break;
+        case 3:
+            proxyType = "HTTP";
+            break;
+        default:
+            proxyType = "None";
+            break;
+    }
 
     s->set("ProxyType", proxyType);
     s->set("ProxyAddr", ui->proxyAddrEdit->text());
@@ -105,13 +112,13 @@ void ProxyPage::loadSettings()
     // Proxy
     QString proxyType = s->get("ProxyType").toString();
     if (proxyType == "Default")
-        ui->proxyDefaultBtn->setChecked(true);
+        ui->proxyTypeComboBox->setCurrentIndex(0);
     else if (proxyType == "None")
-        ui->proxyNoneBtn->setChecked(true);
+        ui->proxyTypeComboBox->setCurrentIndex(1);
     else if (proxyType == "SOCKS5")
-        ui->proxySOCKS5Btn->setChecked(true);
+        ui->proxyTypeComboBox->setCurrentIndex(2);
     else if (proxyType == "HTTP")
-        ui->proxyHTTPBtn->setChecked(true);
+        ui->proxyTypeComboBox->setCurrentIndex(3);
 
     ui->proxyAddrEdit->setText(s->get("ProxyAddr").toString());
     ui->proxyPortEdit->setValue(s->get("ProxyPort").value<uint16_t>());

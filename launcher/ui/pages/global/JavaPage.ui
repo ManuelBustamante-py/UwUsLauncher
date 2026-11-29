@@ -77,7 +77,7 @@
      </widget>
      <widget class="QWidget" name="management">
       <attribute name="title">
-       <string>Installations</string>
+       <string>Instalaciones gestionadas</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_3">
        <item>
@@ -85,14 +85,14 @@
          <item>
           <widget class="QPushButton" name="downloadJavaButton">
            <property name="text">
-            <string>Download</string>
+            <string>Descargar</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="removeJavaButton">
            <property name="text">
-            <string>Remove</string>
+            <string>Quitar</string>
            </property>
           </widget>
          </item>
@@ -112,7 +112,7 @@
          <item>
           <widget class="QPushButton" name="refreshJavaButton">
            <property name="text">
-            <string>Refresh</string>
+            <string>Actualizar</string>
            </property>
           </widget>
          </item>

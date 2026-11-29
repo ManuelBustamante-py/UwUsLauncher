@@ -54,18 +54,19 @@
    </attribute>
    <addaction name="actionAddMicrosoft"/>
    <addaction name="actionAddOffline"/>
-   <addaction name="actionRefresh"/>
-   <addaction name="actionRemove"/>
+   <addaction name="separator"/>
    <addaction name="actionSetDefault"/>
    <addaction name="actionNoDefault"/>
+   <addaction name="actionManageSkins"/>
+   <addaction name="actionRefresh"/>
+   <addaction name="actionRemove"/>
+   <addaction name="separator"/>
    <addaction name="actionMoveUp"/>
    <addaction name="actionMoveDown"/>
-   <addaction name="separator"/>
-   <addaction name="actionManageSkins"/>
   </widget>
   <action name="actionSetDefault">
    <property name="text">
-    <string>&amp;Set Default</string>
+    <string>&amp;Usar por defecto</string>
    </property>
   </action>
   <action name="actionNoDefault">
@@ -73,48 +74,48 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;No Default</string>
+    <string>&amp;Sin cuenta por defecto</string>
    </property>
   </action>
   <action name="actionManageSkins">
    <property name="text">
-    <string>&amp;Manage Skins</string>
+    <string>S&amp;kins…</string>
    </property>
    <property name="toolTip">
-    <string>Manage Skins</string>
+    <string>Gestionar las skins de la cuenta</string>
    </property>
   </action>
   <action name="actionAddMicrosoft">
    <property name="text">
-    <string>&amp;Add Microsoft</string>
+    <string>&amp;Añadir cuenta de Microsoft</string>
    </property>
   </action>
   <action name="actionAddOffline">
    <property name="text">
-    <string>Add &amp;Offline</string>
+    <string>Añadir cuenta sin &amp;conexión</string>
    </property>
   </action>
   <action name="actionRefresh">
    <property name="text">
-    <string>&amp;Refresh</string>
+    <string>Actualiza&amp;r sesión</string>
    </property>
    <property name="toolTip">
-    <string>Refresh the account tokens</string>
+    <string>Renueva el inicio de sesión de la cuenta</string>
    </property>
   </action>
   <action name="actionRemove">
    <property name="text">
-    <string>Remo&amp;ve</string>
+    <string>&amp;Quitar</string>
    </property>
   </action>
   <action name="actionMoveUp">
    <property name="text">
-    <string>Move &amp;Up</string>
+    <string>Su&amp;bir</string>
    </property>
   </action>
   <action name="actionMoveDown">
    <property name="text">
-    <string>Move &amp;Down</string>
+    <string>Ba&amp;jar</string>
    </property>
   </action>
  </widget>

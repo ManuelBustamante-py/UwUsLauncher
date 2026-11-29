@@ -36,6 +36,7 @@
 
 #include "LanguagePage.h"
 
+#include <QLabel>
 #include <QVBoxLayout>
 #include "Application.h"
 #include "settings/SettingsObject.h"
@@ -47,6 +48,11 @@ LanguagePage::LanguagePage(QWidget* parent) : QWidget(parent)
     auto layout = new QVBoxLayout(this);
     mainWidget = new LanguageSelectionWidget(this);
     layout->setContentsMargins(0, 0, 0, 0);
+    // UwUs: descripción breve bajo el título (clase "hint" del tema)
+    auto hintLabel = new QLabel(tr("Idioma de la interfaz. Algunos textos nuevos del launcher solo están en español."), this);
+    hintLabel->setProperty("hint", true);
+    hintLabel->setWordWrap(true);
+    layout->addWidget(hintLabel);
     layout->addWidget(mainWidget);
     retranslate();
 }

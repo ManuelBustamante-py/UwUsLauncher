@@ -53,20 +53,20 @@
           <bool>true</bool>
          </property>
          <property name="title">
-          <string>User Interface</string>
+          <string>Interfaz</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_2">
           <item>
            <widget class="QLabel" name="instanceSortingLabel">
             <property name="text">
-             <string>Instance Sorting</string>
+             <string>Ordenar instancias</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QRadioButton" name="sortByNameBtn">
             <property name="text">
-             <string>By &amp;name</string>
+             <string>Por &amp;nombre</string>
             </property>
             <attribute name="buttonGroup">
              <string notr="true">sortingModeGroup</string>
@@ -76,7 +76,7 @@
           <item>
            <widget class="QRadioButton" name="sortLastLaunchedBtn">
             <property name="text">
-             <string>&amp;By last launched</string>
+             <string>Por última &amp;partida</string>
             </property>
             <attribute name="buttonGroup">
              <string notr="true">sortingModeGroup</string>
@@ -102,14 +102,14 @@
           <item>
            <widget class="QLabel" name="renamingBehaviorLabel">
             <property name="text">
-             <string>Instance Renaming</string>
+             <string>Al renombrar una instancia</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QRadioButton" name="askToRenameDirBtn">
             <property name="text">
-             <string>Ask what to do</string>
+             <string>Preguntar cada vez</string>
             </property>
             <attribute name="buttonGroup">
              <string notr="true">renamingBehaviorGroup</string>
@@ -119,7 +119,7 @@
           <item>
            <widget class="QRadioButton" name="alwaysRenameDirBtn">
             <property name="text">
-             <string>Always rename the folder</string>
+             <string>Renombrar también la carpeta</string>
             </property>
             <attribute name="buttonGroup">
              <string notr="true">renamingBehaviorGroup</string>
@@ -129,11 +129,24 @@
           <item>
            <widget class="QRadioButton" name="neverRenameDirBtn">
             <property name="text">
-             <string>Never rename the folder</string>
+             <string>No tocar la carpeta</string>
             </property>
             <attribute name="buttonGroup">
              <string notr="true">renamingBehaviorGroup</string>
             </attribute>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="renamingBehaviorHint">
+            <property name="text">
+             <string>Decide si la carpeta en disco cambia junto con el nombre de la instancia.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
+            </property>
            </widget>
           </item>
           <item>
@@ -155,10 +168,23 @@
           <item>
            <widget class="QCheckBox" name="preferMenuBarCheckBox">
             <property name="toolTip">
-             <string>The menubar is more friendly for keyboard-driven interaction.</string>
+             <string>La barra de menús es más cómoda si usas mucho el teclado.</string>
             </property>
             <property name="text">
-             <string>&amp;Replace toolbar with menubar</string>
+             <string>Usar barra de &amp;menús en lugar de barra de herramientas</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="preferMenuBarHint">
+            <property name="text">
+             <string>Más cómodo si usas mucho el teclado.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
@@ -168,7 +194,7 @@
        <item>
         <widget class="QGroupBox" name="updateSettingsBox">
          <property name="title">
-          <string>Updater</string>
+          <string>Actualizaciones</string>
          </property>
          <layout class="QGridLayout" name="gridLayout_2">
           <item row="1" column="0">
@@ -176,7 +202,7 @@
             <item>
              <widget class="QLabel" name="updateIntervalLabel">
               <property name="text">
-               <string>How Often?</string>
+               <string>Frecuencia:</string>
               </property>
              </widget>
             </item>
@@ -189,16 +215,16 @@
                </sizepolicy>
               </property>
               <property name="toolTip">
-               <string>Set to 0 to only check on launch</string>
+               <string>0 = solo al abrir el launcher</string>
               </property>
               <property name="specialValueText">
-               <string>On Launch</string>
+               <string>Al abrir</string>
               </property>
               <property name="suffix">
-               <string> hours</string>
+               <string> h</string>
               </property>
               <property name="prefix">
-               <string>Every </string>
+               <string>Cada </string>
               </property>
               <property name="minimum">
                <number>0</number>
@@ -226,139 +252,20 @@
           <item row="0" column="0" colspan="2">
            <widget class="QCheckBox" name="autoUpdateCheckBox">
             <property name="text">
-             <string>Check for updates automatically</string>
+             <string>Buscar actualizaciones automáticamente</string>
             </property>
            </widget>
           </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="foldersBox">
-         <property name="title">
-          <string>Folders</string>
-         </property>
-         <layout class="QGridLayout" name="gridLayout">
-          <item row="4" column="1">
-           <widget class="QLineEdit" name="skinsDirTextBox"/>
-          </item>
-          <item row="4" column="2">
-           <widget class="QPushButton" name="skinsDirBrowseBtn">
+          <item row="2" column="0" colspan="2">
+           <widget class="QLabel" name="updateIntervalHint">
             <property name="text">
-             <string>Browse</string>
+             <string>Con frecuencia 0 solo se comprueba al abrir el launcher.</string>
             </property>
-           </widget>
-          </item>
-          <item row="3" column="0">
-           <widget class="QLabel" name="labelJavaDir">
-            <property name="text">
-             <string>&amp;Auto Java Download:</string>
+            <property name="wordWrap">
+             <bool>true</bool>
             </property>
-            <property name="toolTip">
-             <string>Folder where UwUs Launcher stores automatically downloaded Java versions. Do NOT set this to your system Java installation.</string>
-            </property>
-            <property name="buddy">
-             <cstring>javaDirTextBox</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="2">
-           <widget class="QPushButton" name="iconsDirBrowseBtn">
-            <property name="text">
-             <string>Browse</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="0">
-           <widget class="QLabel" name="labelSkinsDir">
-            <property name="text">
-             <string>&amp;Skins:</string>
-            </property>
-            <property name="buddy">
-             <cstring>skinsDirTextBox</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="labelModsDir">
-            <property name="text">
-             <string>&amp;Mods:</string>
-            </property>
-            <property name="buddy">
-             <cstring>modsDirTextBox</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="2">
-           <widget class="QPushButton" name="javaDirBrowseBtn">
-            <property name="text">
-             <string>Browse</string>
-            </property>
-           </widget>
-          </item>
-          <item row="5" column="0">
-           <widget class="QLabel" name="labelDownloadsDir">
-            <property name="text">
-             <string>&amp;Downloads:</string>
-            </property>
-            <property name="buddy">
-             <cstring>downloadsDirTextBox</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="5" column="1">
-           <widget class="QLineEdit" name="downloadsDirTextBox"/>
-          </item>
-          <item row="1" column="1">
-           <widget class="QLineEdit" name="modsDirTextBox"/>
-          </item>
-          <item row="0" column="0">
-           <widget class="QLabel" name="labelInstDir">
-            <property name="text">
-             <string>I&amp;nstances:</string>
-            </property>
-            <property name="buddy">
-             <cstring>instDirTextBox</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="2">
-           <widget class="QPushButton" name="instDirBrowseBtn">
-            <property name="text">
-             <string>Browse</string>
-            </property>
-           </widget>
-          </item>
-          <item row="5" column="2">
-           <widget class="QPushButton" name="downloadsDirBrowseBtn">
-            <property name="text">
-             <string>Browse</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <widget class="QLineEdit" name="instDirTextBox"/>
-          </item>
-          <item row="1" column="2">
-           <widget class="QPushButton" name="modsDirBrowseBtn">
-            <property name="text">
-             <string>Browse</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QLineEdit" name="javaDirTextBox"/>
-          </item>
-          <item row="2" column="1">
-           <widget class="QLineEdit" name="iconsDirTextBox"/>
-          </item>
-          <item row="2" column="0">
-           <widget class="QLabel" name="labelIconsDir">
-            <property name="text">
-             <string>&amp;Icons:</string>
-            </property>
-            <property name="buddy">
-             <cstring>iconsDirTextBox</cstring>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
@@ -368,43 +275,69 @@
        <item>
         <widget class="QGroupBox" name="modsBox">
          <property name="title">
-          <string>Mods and Modpacks</string>
+          <string>Mods y modpacks</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
            <widget class="QCheckBox" name="downloadsDirWatchRecursiveCheckBox">
             <property name="toolTip">
-             <string>When enabled, in addition to the downloads folder, its sub folders will also be searched when looking for resources (e.g. when looking for blocked mods on CurseForge).</string>
+             <string>Además de la carpeta de descargas, busca también en sus subcarpetas (por ejemplo, al buscar mods bloqueados de CurseForge).</string>
             </property>
             <property name="text">
-             <string>Check &amp;subfolders for blocked mods</string>
+             <string>Buscar mods bloqueados también en &amp;subcarpetas</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QCheckBox" name="downloadsDirMoveCheckBox">
             <property name="toolTip">
-             <string>When enabled, it will move blocked resources instead of copying them.</string>
+             <string>Mueve los archivos bloqueados en lugar de copiarlos.</string>
             </property>
             <property name="text">
-             <string>Move blocked mods instead of copying them</string>
+             <string>Mover los mods bloqueados en lugar de copiarlos</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="blockedModsHint">
+            <property name="text">
+             <string>Se aplica a los mods que CurseForge no deja descargar directamente: el launcher los busca en tu carpeta de descargas.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QCheckBox" name="metadataEnableBtn">
             <property name="toolTip">
-             <string>Store version information provided by mod providers (like Modrinth or CurseForge) for mods.</string>
+             <string>Guarda la información de versión que dan Modrinth o CurseForge para cada mod.</string>
             </property>
             <property name="text">
-             <string>Keep track of mod metadata</string>
+             <string>Guardar metadatos de los mods</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="metadataHint">
+            <property name="text">
+             <string>Necesario para actualizar mods desde el launcher.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QLabel" name="metadataWarningLabel">
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#f5c211;&quot;&gt;Warning&lt;/span&gt;&lt;span style=&quot; color:#f5c211;&quot;&gt;: Disabling mod metadata may also disable some QoL features, such as mod updating!&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ffd38f;&quot;&gt;Atención&lt;/span&gt;&lt;span style=&quot; color:#ffd38f;&quot;&gt;: sin metadatos no podrás actualizar mods desde el launcher, entre otras funciones.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -414,90 +347,76 @@
           <item>
            <widget class="QCheckBox" name="dependenciesEnableBtn">
             <property name="toolTip">
-             <string>Automatically detect, install, and update mod dependencies.</string>
+             <string>Detecta, instala y actualiza automáticamente las dependencias de los mods.</string>
             </property>
             <property name="text">
-             <string>Install dependencies automatically</string>
+             <string>Instalar dependencias automáticamente</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="dependenciesHint">
+            <property name="text">
+             <string>Descarga las librerías que necesita cada mod.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QCheckBox" name="showModIncompatCheckBox">
             <property name="toolTip">
-             <string>Currently this just shows mods which are not marked as compatible with the current Minecraft version.</string>
+             <string>Por ahora solo marca los mods que no se declaran compatibles con la versión de Minecraft de la instancia.</string>
             </property>
             <property name="text">
-             <string>Detect and show mod incompatibilities (experimental)</string>
+             <string>Mostrar incompatibilidades entre mods (experimental)</string>
             </property>
            </widget>
           </item>
           <item>
            <widget class="QCheckBox" name="modpackUpdatePromptBtn">
             <property name="toolTip">
-             <string>When creating a new modpack instance, suggest updating an existing instance instead.</string>
+             <string>Al crear una instancia de un modpack, propone actualizar una existente en su lugar.</string>
             </property>
             <property name="text">
-             <string>Suggest to update an existing instance during modpack installation</string>
+             <string>Proponer actualizar una instancia existente al instalar un modpack</string>
             </property>
            </widget>
           </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="groupBox_2">
-         <property name="title">
-          <string>Console</string>
-         </property>
-         <layout class="QFormLayout" name="formLayout">
-          <property name="labelAlignment">
-           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
-          </property>
-          <item row="0" column="0">
-           <widget class="QLabel" name="lineLimitLabel">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
+          <item>
+           <widget class="QLabel" name="modpackUpdatePromptHint">
             <property name="text">
-             <string>Log History &amp;Limit:</string>
+             <string>Evita duplicar instancias del mismo modpack.</string>
             </property>
-            <property name="buddy">
-             <cstring>lineLimitSpinBox</cstring>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
-          <item row="0" column="1">
-           <widget class="QSpinBox" name="lineLimitSpinBox">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="suffix">
-             <string> lines</string>
-            </property>
-            <property name="minimum">
-             <number>10000</number>
-            </property>
-            <property name="maximum">
-             <number>1000000</number>
-            </property>
-            <property name="singleStep">
-             <number>10000</number>
-            </property>
-            <property name="value">
-             <number>100000</number>
+          <item>
+           <widget class="QCheckBox" name="showLegacyPlatformsCheckBox">
+            <property name="text">
+             <string>Mostrar FTB, Technic y ATLauncher en «Añadir instancia»</string>
             </property>
            </widget>
           </item>
-          <item row="1" column="0" colspan="2">
-           <widget class="QCheckBox" name="checkStopLogging">
+          <item>
+           <widget class="QLabel" name="showLegacyPlatformsHint">
             <property name="text">
-             <string>&amp;Stop logging when log overflows</string>
+             <string>Están ocultos para simplificar. El cambio se aplica la próxima vez que abras «Añadir instancia».</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
@@ -507,7 +426,7 @@
        <item>
         <widget class="QGroupBox" name="tasksBox">
          <property name="title">
-          <string>Tasks</string>
+          <string>Red y descargas</string>
          </property>
          <layout class="QGridLayout" name="gridLayout_3">
           <item row="2" column="1">
@@ -570,24 +489,24 @@
           <item row="2" column="0">
            <widget class="QLabel" name="numberOfManualRetriesLabel">
             <property name="text">
-             <string>Retry Limit:</string>
+             <string>Reintentos:</string>
             </property>
            </widget>
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="numberOfConcurrentDownloadsLabel">
             <property name="text">
-             <string>Concurrent Download Limit:</string>
+             <string>Descargas simultáneas:</string>
             </property>
            </widget>
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="timeoutSecondsLabel">
             <property name="toolTip">
-             <string>Seconds to wait until the requests are terminated</string>
+             <string>Segundos de espera antes de cancelar una petición</string>
             </property>
             <property name="text">
-             <string>HTTP Timeout:</string>
+             <string>Tiempo de espera HTTP:</string>
             </property>
            </widget>
           </item>
@@ -613,7 +532,20 @@
           <item row="0" column="0">
            <widget class="QLabel" name="numberOfConcurrentTasksLabel">
             <property name="text">
-             <string>Concurrent Task Limit:</string>
+             <string>Tareas simultáneas:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0" colspan="3">
+           <widget class="QLabel" name="tasksHint">
+            <property name="text">
+             <string>Bájalos si tu conexión es lenta o inestable.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
@@ -629,6 +561,224 @@
              </size>
             </property>
            </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="foldersBox">
+         <property name="title">
+          <string>Carpetas</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout">
+          <item row="4" column="1">
+           <widget class="QLineEdit" name="skinsDirTextBox"/>
+          </item>
+          <item row="4" column="2">
+           <widget class="QPushButton" name="skinsDirBrowseBtn">
+            <property name="text">
+             <string>Examinar…</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="labelJavaDir">
+            <property name="text">
+             <string>&amp;Java automático:</string>
+            </property>
+            <property name="toolTip">
+             <string>Carpeta donde UwUs Launcher guarda las versiones de Java descargadas automáticamente. NO la apuntes a tu instalación de Java del sistema.</string>
+            </property>
+            <property name="buddy">
+             <cstring>javaDirTextBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QPushButton" name="iconsDirBrowseBtn">
+            <property name="text">
+             <string>Examinar…</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="labelSkinsDir">
+            <property name="text">
+             <string>&amp;Skins:</string>
+            </property>
+            <property name="buddy">
+             <cstring>skinsDirTextBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelModsDir">
+            <property name="text">
+             <string>&amp;Mods centrales:</string>
+            </property>
+            <property name="buddy">
+             <cstring>modsDirTextBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QPushButton" name="javaDirBrowseBtn">
+            <property name="text">
+             <string>Examinar…</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="labelDownloadsDir">
+            <property name="text">
+             <string>&amp;Descargas:</string>
+            </property>
+            <property name="buddy">
+             <cstring>downloadsDirTextBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QLineEdit" name="downloadsDirTextBox"/>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="modsDirTextBox"/>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelInstDir">
+            <property name="text">
+             <string>I&amp;nstancias:</string>
+            </property>
+            <property name="buddy">
+             <cstring>instDirTextBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QPushButton" name="instDirBrowseBtn">
+            <property name="text">
+             <string>Examinar…</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="2">
+           <widget class="QPushButton" name="downloadsDirBrowseBtn">
+            <property name="text">
+             <string>Examinar…</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="instDirTextBox"/>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="modsDirBrowseBtn">
+            <property name="text">
+             <string>Examinar…</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLineEdit" name="javaDirTextBox"/>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="iconsDirTextBox"/>
+          </item>
+          <item row="6" column="0" colspan="3">
+           <widget class="QLabel" name="foldersHint">
+            <property name="text">
+             <string>Cambiar una carpeta no mueve los archivos que ya existen.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelIconsDir">
+            <property name="text">
+             <string>&amp;Iconos:</string>
+            </property>
+            <property name="buddy">
+             <cstring>iconsDirTextBox</cstring>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_2">
+         <property name="title">
+          <string>Consola del juego (avanzado)</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout">
+          <property name="labelAlignment">
+           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="lineLimitLabel">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>&amp;Límite de líneas del registro:</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineLimitSpinBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="lineLimitSpinBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="suffix">
+             <string> líneas</string>
+            </property>
+            <property name="minimum">
+             <number>10000</number>
+            </property>
+            <property name="maximum">
+             <number>1000000</number>
+            </property>
+            <property name="singleStep">
+             <number>10000</number>
+            </property>
+            <property name="value">
+             <number>100000</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QCheckBox" name="checkStopLogging">
+            <property name="text">
+             <string>&amp;Dejar de registrar si se supera el límite</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="2">
+           <widget class="QLabel" name="consoleHint">
+            <property name="text">
+             <string>Límite de líneas de la ventana de registro del juego. Normalmente no hace falta cambiarlo.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="hint" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
           </item>
          </layout>
         </widget>
@@ -680,6 +830,7 @@
   <tabstop>dependenciesEnableBtn</tabstop>
   <tabstop>showModIncompatCheckBox</tabstop>
   <tabstop>modpackUpdatePromptBtn</tabstop>
+  <tabstop>showLegacyPlatformsCheckBox</tabstop>
   <tabstop>downloadGameFilesBtn</tabstop>
   <tabstop>lineLimitSpinBox</tabstop>
   <tabstop>checkStopLogging</tabstop>

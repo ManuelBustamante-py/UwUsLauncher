@@ -29,7 +29,7 @@
    <item>
     <widget class="QLabel" name="proxyPlainTextWarningLabel_2">
      <property name="text">
-      <string>This only applies to the launcher. Minecraft does not accept proxy settings.</string>
+      <string>Solo afecta al launcher (descargas, cuentas, noticias). Minecraft no usa estos ajustes de proxy.</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -37,55 +37,62 @@
      <property name="wordWrap">
       <bool>true</bool>
      </property>
+     <property name="hint" stdset="0">
+      <bool>true</bool>
+     </property>
     </widget>
    </item>
    <item>
     <widget class="QGroupBox" name="proxyTypeBox">
      <property name="title">
-      <string>Type</string>
+      <string>Proxy</string>
      </property>
-     <layout class="QVBoxLayout" name="verticalLayout_3">
-      <item>
-       <widget class="QRadioButton" name="proxyDefaultBtn">
-        <property name="toolTip">
-         <string>Uses your system's default proxy settings.</string>
-        </property>
+     <layout class="QFormLayout" name="proxyTypeLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="proxyTypeLabel">
         <property name="text">
-         <string>Use s&amp;ystem settings</string>
+         <string>&amp;Tipo:</string>
         </property>
-        <attribute name="buttonGroup">
-         <string notr="true">proxyGroup</string>
-        </attribute>
+        <property name="buddy">
+         <cstring>proxyTypeComboBox</cstring>
+        </property>
        </widget>
       </item>
-      <item>
-       <widget class="QRadioButton" name="proxyNoneBtn">
-        <property name="text">
-         <string>&amp;None</string>
-        </property>
-        <attribute name="buttonGroup">
-         <string notr="true">proxyGroup</string>
-        </attribute>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="proxyTypeComboBox">
+        <item>
+         <property name="text">
+          <string>Sistema (usar la configuración del sistema)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Ninguno (conexión directa)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string notr="true">SOCKS5</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string notr="true">HTTP</string>
+         </property>
+        </item>
        </widget>
       </item>
-      <item>
-       <widget class="QRadioButton" name="proxySOCKS5Btn">
+      <item row="1" column="1">
+       <widget class="QLabel" name="proxyTypeHintLabel">
         <property name="text">
-         <string>&amp;SOCKS5</string>
+         <string>La dirección, el puerto y la autenticación solo se piden para SOCKS5 o HTTP.</string>
         </property>
-        <attribute name="buttonGroup">
-         <string notr="true">proxyGroup</string>
-        </attribute>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="proxyHTTPBtn">
-        <property name="text">
-         <string>&amp;HTTP</string>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
-        <attribute name="buttonGroup">
-         <string notr="true">proxyGroup</string>
-        </attribute>
+        <property name="hint" stdset="0">
+         <bool>true</bool>
+        </property>
        </widget>
       </item>
      </layout>
@@ -94,7 +101,7 @@
    <item>
     <widget class="QGroupBox" name="proxyAddrBox">
      <property name="title">
-      <string>&amp;Address and Port</string>
+      <string>&amp;Dirección y puerto</string>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
@@ -151,13 +158,13 @@
    <item>
     <widget class="QGroupBox" name="proxyAuthBox">
      <property name="title">
-      <string>Authentication</string>
+      <string>Autenticación (opcional)</string>
      </property>
      <layout class="QGridLayout" name="gridLayout">
       <item row="0" column="0">
        <widget class="QLabel" name="proxyUsernameLabel">
         <property name="text">
-         <string>&amp;Username:</string>
+         <string>&amp;Usuario:</string>
         </property>
         <property name="buddy">
          <cstring>proxyUserEdit</cstring>
@@ -170,7 +177,7 @@
       <item row="1" column="0">
        <widget class="QLabel" name="proxyPasswordLabel">
         <property name="text">
-         <string>&amp;Password:</string>
+         <string>&amp;Contraseña:</string>
         </property>
         <property name="buddy">
          <cstring>proxyPassEdit</cstring>
@@ -187,7 +194,7 @@
       <item row="2" column="0" colspan="2">
        <widget class="QLabel" name="proxyPlainTextWarningLabel">
         <property name="text">
-         <string>Note: Proxy username and password are stored in plain text inside the launcher's configuration file!</string>
+         <string>Atención: el usuario y la contraseña del proxy se guardan en texto plano en el archivo de configuración del launcher.</string>
         </property>
         <property name="wordWrap">
          <bool>true</bool>
@@ -213,10 +220,7 @@
   </layout>
  </widget>
  <tabstops>
-  <tabstop>proxyDefaultBtn</tabstop>
-  <tabstop>proxyNoneBtn</tabstop>
-  <tabstop>proxySOCKS5Btn</tabstop>
-  <tabstop>proxyHTTPBtn</tabstop>
+  <tabstop>proxyTypeComboBox</tabstop>
   <tabstop>proxyAddrEdit</tabstop>
   <tabstop>proxyPortEdit</tabstop>
   <tabstop>proxyUserEdit</tabstop>
@@ -224,7 +228,4 @@
  </tabstops>
  <resources/>
  <connections/>
- <buttongroups>
-  <buttongroup name="proxyGroup"/>
- </buttongroups>
 </ui>

@@ -118,7 +118,7 @@ void ExternalToolsPage::on_jprofilerCheckBtn_clicked()
     if (!APPLICATION->profilers()["jprofiler"]->check(ui->jprofilerPathEdit->text(), &error)) {
         QMessageBox::critical(this, tr("Error"), tr("Error while checking JProfiler install:\n%1").arg(error));
     } else {
-        QMessageBox::information(this, tr("OK"), tr("JProfiler setup seems to be OK"));
+        QMessageBox::information(this, tr("OK"), tr("JProfiler parece estar bien configurado."));
     }
 }
 
@@ -147,7 +147,7 @@ void ExternalToolsPage::on_jvisualvmCheckBtn_clicked()
     if (!APPLICATION->profilers()["jvisualvm"]->check(ui->jvisualvmPathEdit->text(), &error)) {
         QMessageBox::critical(this, tr("Error"), tr("Error while checking VisualVM install:\n%1").arg(error));
     } else {
-        QMessageBox::information(this, tr("OK"), tr("VisualVM setup seems to be OK"));
+        QMessageBox::information(this, tr("OK"), tr("VisualVM parece estar bien configurado."));
     }
 }
 
@@ -180,7 +180,7 @@ void ExternalToolsPage::on_mceditCheckBtn_clicked()
     if (!APPLICATION->mcedit()->check(ui->mceditPathEdit->text(), error)) {
         QMessageBox::critical(this, tr("Error"), tr("Error while checking MCEdit install:\n%1").arg(error));
     } else {
-        QMessageBox::information(this, tr("OK"), tr("MCEdit setup seems to be OK"));
+        QMessageBox::information(this, tr("OK"), tr("MCEdit parece estar bien configurado."));
     }
 }
 
@@ -204,7 +204,7 @@ void ExternalToolsPage::on_jsonEditorBrowseBtn_clicked()
     if (QFileInfo(cooked_file).exists() && QFileInfo(cooked_file).isExecutable()) {
         ui->jsonEditorTextBox->setText(cooked_file);
     } else {
-        QMessageBox::warning(this, tr("Invalid"), tr("The file chosen does not seem to be an executable"));
+        QMessageBox::warning(this, tr("Invalid"), tr("El archivo elegido no parece un ejecutable."));
     }
 }
 
