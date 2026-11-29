@@ -19,7 +19,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Note: CurseForge allows creators to block access to third-party tools like Prism Launcher. As such, you may need to manually download some mods to be able to install a modpack.</string>
+      <string>Nota: CurseForge permite a los creadores bloquear el acceso a launchers de terceros como este. Por ello, puede que debas descargar manualmente algunos mods para poder instalar un modpack.</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
