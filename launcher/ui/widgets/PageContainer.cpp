@@ -54,6 +54,7 @@
 #include "settings/SettingsObject.h"
 
 #include "ui/widgets/IconLabel.h"
+#include "ui/widgets/UwUCat.h"
 
 #include "Application.h"
 #include "DesktopServices.h"
@@ -187,7 +188,10 @@ void PageContainer::createUI()
     headerVLayout->setSpacing(2);
     headerVLayout->addWidget(m_header);
     headerVLayout->addWidget(m_subtitle);
-    headerHLayout->addLayout(headerVLayout);
+    headerHLayout->addLayout(headerVLayout, 1);
+    // UwUs: gatito durmiendo en la esquina derecha de la cabecera
+    headerHLayout->addWidget(new UwUCatWidget(this), 0, Qt::AlignRight | Qt::AlignVCenter);
+    headerHLayout->addSpacing(12);
     headerHLayout->setContentsMargins(0, 6, 0, 4);
 
     m_pageStack->setContentsMargins(0, 0, 0, 0);

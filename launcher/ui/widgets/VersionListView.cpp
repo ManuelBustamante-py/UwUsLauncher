@@ -40,6 +40,7 @@
 #include <QHeaderView>
 #include <QMouseEvent>
 #include <QPainter>
+#include "ui/widgets/UwUCat.h"
 
 VersionListView::VersionListView(QWidget* parent) : QTreeView(parent)
 {
@@ -157,6 +158,12 @@ void VersionListView::paintInfoLabel(QPaintEvent* event) const
     // check if we are allowed to draw in our area
     if (!event->rect().intersects(wrapRect)) {
         return;
+    }
+
+    // UwUs: gatito durmiendo encima del texto, si cabe
+    const QRect catRect(wrapRect.center().x() - 32, wrapRect.top() - 40, 64, 36);
+    if (catRect.top() >= 0) {
+        UwUCat::paint(painter, QRectF(catRect));
     }
 
     painter.setBrush(QBrush(background));

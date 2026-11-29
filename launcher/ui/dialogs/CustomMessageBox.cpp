@@ -15,6 +15,8 @@
 
 #include "CustomMessageBox.h"
 
+#include "ui/widgets/UwUCat.h"
+
 namespace CustomMessageBox {
 QMessageBox* selectable(QWidget* parent,
                         const QString& title,
@@ -31,6 +33,10 @@ QMessageBox* selectable(QWidget* parent,
     messageBox->setDefaultButton(defaultButton);
     messageBox->setTextInteractionFlags(Qt::TextSelectableByMouse);
     messageBox->setIcon(icon);
+    // UwUs: las confirmaciones (pregunta) llevan un gatito; avisos y errores conservan su icono
+    if (icon == QMessageBox::Question) {
+        messageBox->setIconPixmap(UwUCat::pixmap(QSize(64, 36), 2.0));
+    }
     messageBox->setTextInteractionFlags(Qt::TextBrowserInteraction);
     if (checkBox)
         messageBox->setCheckBox(checkBox);
