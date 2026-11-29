@@ -9,5 +9,23 @@
         <file>img/panel-bottom@2x.png</file>
         <file>img/check.png</file>
         <file>img/check@2x.png</file>
+        <file>img/radio-dot.png</file>
+        <file>img/radio-dot@2x.png</file>
+        <file>img/switch-on.png</file>
+        <file>img/switch-on@2x.png</file>
+        <file>img/switch-off.png</file>
+        <file>img/switch-off@2x.png</file>
+        <file>img/switch-on-disabled.png</file>
+        <file>img/switch-on-disabled@2x.png</file>
+        <file>img/switch-off-disabled.png</file>
+        <file>img/switch-off-disabled@2x.png</file>
+        <file>img/arrow-down.png</file>
+        <file>img/arrow-down@2x.png</file>
+        <file>img/arrow-up.png</file>
+        <file>img/arrow-up@2x.png</file>
+        <file>img/arrow-down-disabled.png</file>
+        <file>img/arrow-down-disabled@2x.png</file>
+        <file>img/arrow-up-disabled.png</file>
+        <file>img/arrow-up-disabled@2x.png</file>
     </qresource>
 </RCC>

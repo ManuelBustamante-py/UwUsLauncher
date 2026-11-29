@@ -5,6 +5,7 @@
         <file>scalable/about.svg</file>
         <file>scalable/accounts.svg</file>
         <file>scalable/appearance.svg</file>
+        <file>scalable/atlauncher.svg</file>
         <file>scalable/bug.svg</file>
         <file>scalable/cat.svg</file>
         <file>scalable/centralmods.svg</file>
@@ -17,18 +18,24 @@
         <file>scalable/discord.svg</file>
         <file>scalable/export.svg</file>
         <file>scalable/externaltools.svg</file>
+        <file>scalable/flame.svg</file>
+        <file>scalable/ftb_logo.svg</file>
         <file>scalable/help.svg</file>
         <file>scalable/instance-settings.svg</file>
         <file>scalable/jarmods.svg</file>
         <file>scalable/java.svg</file>
         <file>scalable/language.svg</file>
         <file>scalable/launch.svg</file>
+        <file>scalable/launcher.svg</file>
         <file>scalable/loadermods.svg</file>
         <file>scalable/log.svg</file>
+        <file>scalable/matrix.svg</file>
         <file>scalable/minecraft.svg</file>
+        <file>scalable/modrinth.svg</file>
         <file>scalable/multimc.svg</file>
         <file>scalable/new.svg</file>
         <file>scalable/news.svg</file>
+        <file>scalable/noaccount.svg</file>
         <file>scalable/notes.svg</file>
         <file>scalable/packages.svg</file>
         <file>scalable/patreon.svg</file>
@@ -50,6 +57,8 @@
         <file>scalable/status-running.svg</file>
         <file>scalable/status-yellow.svg</file>
         <file>scalable/tag.svg</file>
+        <file>scalable/technic.svg</file>
+        <file>scalable/unknown_server.svg</file>
         <file>scalable/viewfolder.svg</file>
         <file>scalable/worlds.svg</file>
     </qresource>
